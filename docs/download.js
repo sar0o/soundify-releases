@@ -28,22 +28,46 @@
       .replace(/`([^`]+)`/g, '<code>$1</code>')
       .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2">$1</a>');
   }
-  // Sürüm notları için küçük Markdown: başlıklar, madde listeleri, paragraflar.
+  // GitHub'daki sürüm metni için küçük Markdown (yalnız yedek): başlıklar, madde listeleri, çizgi, paragraflar.
   function md(src) {
     var out = [], list = false;
     src.replace(/\r/g, '').split('\n').forEach(function (line) {
       var m;
-      if ((m = line.match(/^\s*[-*]\s+(.*)/))) {
+      if (!/^\s*(-{3,}|\*{3,})\s*$/.test(line) && (m = line.match(/^\s*[-*]\s+(.*)/))) {
         if (!list) { out.push('<ul>'); list = true; }
         out.push('<li>' + inline(m[1]) + '</li>');
         return;
       }
       if (list) { out.push('</ul>'); list = false; }
-      if ((m = line.match(/^#{1,4}\s+(.*)/))) out.push('<h3>' + inline(m[1]) + '</h3>');
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) out.push('<hr>');
+      else if ((m = line.match(/^#{1,4}\s+(.*)/))) out.push('<h3>' + inline(m[1]) + '</h3>');
       else if (line.trim()) out.push('<p>' + inline(line.trim()) + '</p>');
     });
     if (list) out.push('</ul>');
     return out.join('');
+  }
+
+  // Sürüm notları sayfanın dilinde: docs/notes/<dil>.json (uygulamanın "Yenilikler" dosyasından üretilir).
+  // build_site.py'deki notes_html ile aynı biçim.
+  function notesHtml(items, icons) {
+    return '<ul class="rn">' + items.map(function (it) {
+      var d = esc(it.d).replace(/`([^`]+)`/g, '<code>$1</code>');
+      return '<li><span class="rn-ic" aria-hidden="true">' + (icons[it.i] || '') + '</span><div>' + (it.t ? '<b>' + esc(it.t) + '</b>' : '') + '<p>' + d + '</p></div></li>';
+    }).join('') + '</ul>';
+  }
+  var box = document.getElementById('notes');
+  function notesFor(v, rel) {
+    if (v === box.dataset.v) return;            // sayfadaki notlar zaten bu sürümün
+    var done = function (ok) {
+      if (ok) { box.dataset.v = v; document.getElementById('notes-v').textContent = '· ' + v; }
+      else if (rel.body) { box.innerHTML = md(rel.body); document.getElementById('notes-v').textContent = '· ' + v; }
+    };
+    if (!window.fetch) return done(false);
+    fetch(box.dataset.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
+      var hit = j.versions.filter(function (x) { return x.v === v; })[0];
+      if (hit) box.innerHTML = notesHtml(hit.items, j.icons);
+      done(!!hit);
+    }).catch(function () { done(false); });
   }
 
   function apply(rel) {
@@ -53,8 +77,7 @@
       var d = rel.published_at ? new Date(rel.published_at) : null;
       var ds = d ? d.toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-US', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
       ver.textContent = ver.dataset.tpl.replace('{v}', v).replace('{d}', ds);
-      var h = document.getElementById('notes-h');
-      h.textContent = h.textContent + ' · ' + v;
+      notesFor(v, rel);
     }
     var assets = rel.assets || [];
     var pick = {
@@ -70,13 +93,12 @@
       if (sz) sz.textContent = mb(x.size);
       if (k === os) primary.href = x.browser_download_url;
     });
-    if (rel.body) document.getElementById('notes').innerHTML = md(rel.body);
-    else fail();
   }
 
+  // GitHub'a ulaşılamazsa sayfadaki (derlemede yazılmış) notlar kalır; o da yoksa GitHub'a yönlendirilir.
   function fail() {
-    var notes = document.getElementById('notes'), tpl = document.getElementById('notes-fail');
-    notes.replaceChildren(tpl.content.cloneNode(true));
+    if (box.querySelector('li')) return;
+    box.replaceChildren(document.getElementById('notes-fail').content.cloneNode(true));
   }
 
   var cached = null;

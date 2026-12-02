@@ -27,29 +27,18 @@
 <meta name="twitter:description" content="One library, one queue, one window: Spotify, SoundCloud and your own lossless files in a native Rust desktop player.">
 <meta name="twitter:image" content="https://sar0o.github.io/soundify-releases/og.jpg">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Michroma&display=swap">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"Soundify",
-"url":"https://sar0o.github.io/soundify-releases/",
-"applicationCategory":"MultimediaApplication","applicationSubCategory":"Music Player",
-"operatingSystem":"macOS 12+ (Apple Silicon), Windows 10, Windows 11",
-"description":"A native desktop music player that plays Spotify and SoundCloud from one library and one queue, alongside local lossless files. Written in Rust with egui, no Electron.",
-"image":"https://sar0o.github.io/soundify-releases/og.jpg",
-"screenshot":"https://sar0o.github.io/soundify-releases/ekran/site/en-gece-home.jpg",
-"softwareVersion":"0.5.4",
-"downloadUrl":"https://github.com/sar0o/soundify-releases/releases/latest",
-"installUrl":"https://github.com/sar0o/soundify-releases/releases/latest",
-"inLanguage":["en","tr"],
-"featureList":["Spotify and SoundCloud in one queue","Spotify Connect device","Word-synced lyrics","Local FLAC, ALAC, WAV and AIFF playback","Equalizer with per-device presets","Listening statistics","Themes and custom theme files","Extensions: Discord status, Last.fm scrobbling, desktop lyrics window, OBS streamer card","Command palette and customisable shortcuts"],
-"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
-]}
+{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Soundify","url":"https://sar0o.github.io/soundify-releases/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Music Player","operatingSystem":"macOS 12+ (Apple Silicon), Windows 10, Windows 11","description":"A native desktop music player that plays Spotify and SoundCloud from one library and one queue, alongside local lossless files. Written in Rust with egui, no Electron.","image":"https://sar0o.github.io/soundify-releases/og.jpg","screenshot":["https://sar0o.github.io/soundify-releases/ekran/site/en-gece-home.jpg","https://sar0o.github.io/soundify-releases/ekran/site/en-gece-now.jpg","https://sar0o.github.io/soundify-releases/ekran/site/en-chill-home.jpg","https://sar0o.github.io/soundify-releases/ekran/site/en-gece-lyrics.jpg"],"softwareVersion":"0.5.5","downloadUrl":"https://sar0o.github.io/soundify-releases/download/","installUrl":"https://github.com/sar0o/soundify-releases/releases/latest","inLanguage":["en","tr"],"featureList":["Spotify and SoundCloud in one queue","Spotify Connect device","Word-synced lyrics","Local FLAC, ALAC, WAV and AIFF playback","Equalizer with per-device presets","Listening statistics","Themes and custom theme files","Extensions: Discord status, Last.fm scrobbling, desktop lyrics window, OBS streamer card","Command palette and customisable shortcuts"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"@id":"https://sar0o.github.io/soundify-releases/#app","releaseNotes":"https://sar0o.github.io/soundify-releases/download/versions/","author":{"@type":"Person","@id":"https://sar0o.github.io/soundify-releases/#author","name":"sar0o","url":"https://github.com/sar0o"},"softwareRequirements":"Spotify Premium for Spotify playback; a free SoundCloud account for SoundCloud","isAccessibleForFree":true},{"@type":"WebSite","@id":"https://sar0o.github.io/soundify-releases/#site","url":"https://sar0o.github.io/soundify-releases/","name":"Soundify","inLanguage":["en","tr"],"publisher":{"@type":"Person","@id":"https://sar0o.github.io/soundify-releases/#author","name":"sar0o","url":"https://github.com/sar0o"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need Spotify Premium?","acceptedAnswer":{"@type":"Answer","text":"For Spotify, yes: playback needs your own Premium account. SoundCloud works with a free account, your own files need no account at all, and you can use just one of the two."}},{"@type":"Question","name":"Is Soundify free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There are no ads, no subscription and no account with us."}},{"@type":"Question","name":"Does it play lossless audio?","acceptedAnswer":{"@type":"Answer","text":"Your own FLAC, ALAC, WAV and AIFF files play untouched. Spotify streams top out at 320 kbps, because Spotify gives lossless only to its own apps."}},{"@type":"Question","name":"Is there a Linux, Intel Mac or phone version?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Soundify runs on Apple Silicon Macs with macOS 12 or later and on 64-bit Windows 10 and 11."}},{"@type":"Question","name":"Why does my computer warn me the first time?","acceptedAnswer":{"@type":"Answer","text":"The app is not signed with a paid Apple or Microsoft certificate. On macOS open System Settings → Privacy & Security and press Open Anyway; on Windows choose More info → Run anyway. Installing with Homebrew skips the warning on macOS."}},{"@type":"Question","name":"Does Soundify see my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Spotify sign-in happens on Spotify's own page in your browser, and Soundify keeps only the key that comes back. Your history, statistics and settings stay on your computer."}},{"@type":"Question","name":"Is it made by Spotify or SoundCloud?","acceptedAnswer":{"@type":"Answer","text":"No. Soundify is an independent app for personal use. Music is streamed, never downloaded or stored."}}]}]}
 </script>
+</head>
 <body>
-<script>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');setTimeout(function(){document.documentElement.classList.add('go')},2500)</script>
+<script>(function(d){var c=d.classList,k='sfy-pal',p;c.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('rm');setTimeout(function(){c.add('go')},2500);try{p=localStorage.getItem(k)}catch(e){}if(p==='soundify')d.dataset.palette=p;function sync(){var v=d.dataset.palette||'lime';[].forEach.call(document.querySelectorAll('[data-pal]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.pal===v))})}document.addEventListener('DOMContentLoaded',sync);document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pal]');if(!b)return;var v=b.dataset.pal;if(v==='soundify')d.dataset.palette=v;else delete d.dataset.palette;try{localStorage.setItem(k,v)}catch(x){}sync();d.dispatchEvent(new CustomEvent('sfy-pal'))})})(document.documentElement)</script>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
@@ -58,6 +47,7 @@
     <a href="./#more">Features</a><a href="./#themes">Themes</a><a href="./#privacy">Privacy</a><a href="./#library">Library</a><a href="./download/versions/">Changelog</a>
   </nav>
   <div class="nav-end">
+    <div class="pal" role="group" aria-label="Colour palette"><button type="button" data-pal="lime" aria-pressed="true" aria-label="Lime" title="Lime"></button><button type="button" data-pal="soundify" aria-pressed="false" aria-label="Soundify" title="Soundify"></button></div>
     <a class="lang" href="tr/" hreflang="tr" aria-label="Türkçe">TR</a>
     <a class="login" href="https://github.com/sar0o/soundify-releases">GitHub</a>
     <a class="pill pill-sm" href="download/">Download</a>
@@ -92,7 +82,7 @@
         <p>Available for macOS and Windows</p>
         <div class="card-cta"><a class="pill pill-lg" href="download/">Download Soundify</a><span class="note">Free forever,<br>no ads</span></div>
       </div>
-      <figure class="win win-card"><img src="ekran/site/en-gece-home.jpg" width="1600" height="933" alt="Soundify home screen: Dial mixes, recently played and the activity panel" loading="lazy" decoding="async"></figure>
+      <figure class="win win-card"><picture><source type="image/webp" srcset="ekran/site/en-gece-home.webp"><img src="ekran/site/en-gece-home.jpg" width="1600" height="933" alt="Soundify home screen: Dial mixes, recently played and the activity panel" loading="lazy" decoding="async"></picture></figure>
     </div>
   </div>
 </section>
@@ -110,7 +100,7 @@
         <figcaption>Opens in about a second. There is no browser engine to boot.</figcaption>
       </figure>
       <figure class="mini mini-b">
-        <div class="mini-art mem"><b class="big">≈ 35 MB</b><div class="mem-win"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8dc63f" stop-opacity=".35"/><stop offset="1" stop-color="#8dc63f" stop-opacity="0"/></linearGradient></defs><path class="mem-area" d="M0,32.3 L5,32.0 L10,32.3 L15,32.8 L20,31.1 L25,32.2 L30,33.6 L35,30.0 L40,27.0 L45,26.7 L50,25.5 L55,27.3 L60,30.8 L65,29.8 L70,29.2 L75,31.7 L80,32.5 L85,33.4 L90,35.0 L95,31.7 L100,27.7 L105,28.0 L110,27.7 L115,27.2 L120,28.9 L125,27.8 L130,26.4 L135,30.0 L140,33.0 L145,33.3 L150,34.5 L155,32.7 L160,29.2 L165,30.2 L170,30.8 L175,28.3 L180,27.5 L185,26.6 L190,25.0 L195,28.3 L200,32.3 L205,32.0 L210,32.3 L215,32.8 L220,31.1 L225,32.2 L230,33.6 L235,30.0 L240,27.0 L245,26.7 L250,25.5 L255,27.3 L260,30.8 L265,29.8 L270,29.2 L275,31.7 L280,32.5 L285,33.4 L290,35.0 L295,31.7 L300,27.7 L305,28.0 L310,27.7 L315,27.2 L320,28.9 L325,27.8 L330,26.4 L335,30.0 L340,33.0 L345,33.3 L350,34.5 L355,32.7 L360,29.2 L365,30.2 L370,30.8 L375,28.3 L380,27.5 L385,26.6 L390,25.0 L395,28.3 L400,32.3 L400,60 L0,60 Z"/><path class="mem-line" d="M0,32.3 L5,32.0 L10,32.3 L15,32.8 L20,31.1 L25,32.2 L30,33.6 L35,30.0 L40,27.0 L45,26.7 L50,25.5 L55,27.3 L60,30.8 L65,29.8 L70,29.2 L75,31.7 L80,32.5 L85,33.4 L90,35.0 L95,31.7 L100,27.7 L105,28.0 L110,27.7 L115,27.2 L120,28.9 L125,27.8 L130,26.4 L135,30.0 L140,33.0 L145,33.3 L150,34.5 L155,32.7 L160,29.2 L165,30.2 L170,30.8 L175,28.3 L180,27.5 L185,26.6 L190,25.0 L195,28.3 L200,32.3 L205,32.0 L210,32.3 L215,32.8 L220,31.1 L225,32.2 L230,33.6 L235,30.0 L240,27.0 L245,26.7 L250,25.5 L255,27.3 L260,30.8 L265,29.8 L270,29.2 L275,31.7 L280,32.5 L285,33.4 L290,35.0 L295,31.7 L300,27.7 L305,28.0 L310,27.7 L315,27.2 L320,28.9 L325,27.8 L330,26.4 L335,30.0 L340,33.0 L345,33.3 L350,34.5 L355,32.7 L360,29.2 L365,30.2 L370,30.8 L375,28.3 L380,27.5 L385,26.6 L390,25.0 L395,28.3 L400,32.3"/></svg></div></div>
+        <div class="mini-art mem"><b class="big">≈ 35 MB</b><div class="mem-win"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--lime)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--lime)" stop-opacity="0"/></linearGradient></defs><path class="mem-area" d="M0,32.3 L5,32.0 L10,32.3 L15,32.8 L20,31.1 L25,32.2 L30,33.6 L35,30.0 L40,27.0 L45,26.7 L50,25.5 L55,27.3 L60,30.8 L65,29.8 L70,29.2 L75,31.7 L80,32.5 L85,33.4 L90,35.0 L95,31.7 L100,27.7 L105,28.0 L110,27.7 L115,27.2 L120,28.9 L125,27.8 L130,26.4 L135,30.0 L140,33.0 L145,33.3 L150,34.5 L155,32.7 L160,29.2 L165,30.2 L170,30.8 L175,28.3 L180,27.5 L185,26.6 L190,25.0 L195,28.3 L200,32.3 L205,32.0 L210,32.3 L215,32.8 L220,31.1 L225,32.2 L230,33.6 L235,30.0 L240,27.0 L245,26.7 L250,25.5 L255,27.3 L260,30.8 L265,29.8 L270,29.2 L275,31.7 L280,32.5 L285,33.4 L290,35.0 L295,31.7 L300,27.7 L305,28.0 L310,27.7 L315,27.2 L320,28.9 L325,27.8 L330,26.4 L335,30.0 L340,33.0 L345,33.3 L350,34.5 L355,32.7 L360,29.2 L365,30.2 L370,30.8 L375,28.3 L380,27.5 L385,26.6 L390,25.0 L395,28.3 L400,32.3 L400,60 L0,60 Z"/><path class="mem-line" d="M0,32.3 L5,32.0 L10,32.3 L15,32.8 L20,31.1 L25,32.2 L30,33.6 L35,30.0 L40,27.0 L45,26.7 L50,25.5 L55,27.3 L60,30.8 L65,29.8 L70,29.2 L75,31.7 L80,32.5 L85,33.4 L90,35.0 L95,31.7 L100,27.7 L105,28.0 L110,27.7 L115,27.2 L120,28.9 L125,27.8 L130,26.4 L135,30.0 L140,33.0 L145,33.3 L150,34.5 L155,32.7 L160,29.2 L165,30.2 L170,30.8 L175,28.3 L180,27.5 L185,26.6 L190,25.0 L195,28.3 L200,32.3 L205,32.0 L210,32.3 L215,32.8 L220,31.1 L225,32.2 L230,33.6 L235,30.0 L240,27.0 L245,26.7 L250,25.5 L255,27.3 L260,30.8 L265,29.8 L270,29.2 L275,31.7 L280,32.5 L285,33.4 L290,35.0 L295,31.7 L300,27.7 L305,28.0 L310,27.7 L315,27.2 L320,28.9 L325,27.8 L330,26.4 L335,30.0 L340,33.0 L345,33.3 L350,34.5 L355,32.7 L360,29.2 L365,30.2 L370,30.8 L375,28.3 L380,27.5 L385,26.6 L390,25.0 L395,28.3 L400,32.3"/></svg></div></div>
         <figcaption>About 30–40 MB of memory on Windows while music plays.</figcaption>
       </figure>
     </div>
@@ -146,7 +136,7 @@
 <section class="scene s-globe" id="library">
   <div class="stage">
     <div class="lib-wrap">
-      <figure class="win win-lib"><img src="ekran/site/en-gece-library.jpg" width="1600" height="933" alt="Soundify playlists with Soundify, Spotify and SoundCloud filters" loading="lazy" decoding="async"></figure>
+      <figure class="win win-lib"><picture><source type="image/webp" srcset="ekran/site/en-gece-library.webp"><img src="ekran/site/en-gece-library.jpg" width="1600" height="933" alt="Soundify playlists with Soundify, Spotify and SoundCloud filters" loading="lazy" decoding="async"></picture></figure>
       <div class="callout co-l"><b class="count" data-to="2">2</b><span>services,<br>one queue</span><i class="co-line"></i><i class="co-dot"></i></div>
       <div class="callout co-r"><b class="count" data-to="1">1</b><span>history for<br>both services</span><i class="co-line"></i><i class="co-dot"></i></div>
     </div>
@@ -161,11 +151,11 @@
   <header class="sec-head rv"><span class="eyebrow">Features</span><h2>And everything else</h2><p>The parts you notice after a week of using it.</p></header>
   <div class="show rv">
     <div class="show-txt"><h3>Word-synced lyrics</h3><p>Timed lyrics from Spotify, LRCLIB, NetEase and Genius follow the song as it plays. If a line is late, tap along once and the timing is fixed for good.</p></div>
-    <figure class="shot"><img src="ekran/site/en-gece-lyrics.jpg" width="1600" height="933" alt="Soundify lyrics view with the current line highlighted" loading="lazy" decoding="async"></figure>
+    <figure class="shot"><picture><source type="image/webp" srcset="ekran/site/en-gece-lyrics.webp"><img src="ekran/site/en-gece-lyrics.jpg" width="1600" height="933" alt="Soundify lyrics view with the current line highlighted" loading="lazy" decoding="async"></picture></figure>
   </div>
   <div class="show show-rev rv">
     <div class="show-txt"><h3>Your listening, counted</h3><p>Hours, plays, streaks and a calendar of every day you listened. Import your Spotify data download and your stats go back years.</p></div>
-    <figure class="shot"><img src="ekran/site/en-gece-stats.jpg" width="1600" height="933" alt="Soundify statistics: total listening hours, plays and a listening calendar" loading="lazy" decoding="async"></figure>
+    <figure class="shot"><picture><source type="image/webp" srcset="ekran/site/en-gece-stats.webp"><img src="ekran/site/en-gece-stats.jpg" width="1600" height="933" alt="Soundify statistics: total listening hours, plays and a listening calendar" loading="lazy" decoding="async"></picture></figure>
   </div>
   <ul class="feats">
     <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M2.5 9a6 6 0 0 1 0 6M20.5 8a8 8 0 0 1 0 8"/></svg><h3>Spotify Connect</h3><p>Soundify shows up as a device. Spotify on your phone can hand playback to it and control it.</p></li>
@@ -189,11 +179,24 @@
       <button type="button" class="th-tab" data-th="2" aria-pressed="false"><i class="sw sw-2"></i>Chill Vibes</button>
     </div>
     <div class="th-stage">
-      <img class="on" data-th="0" src="ekran/site/en-gece-now.jpg" width="1600" height="933" alt="Soundify player in the Night theme" loading="lazy" decoding="async">
-      <img data-th="1" src="ekran/site/en-gunduz-now.jpg" width="1600" height="933" alt="Soundify player in the Day theme" loading="lazy" decoding="async">
-      <img data-th="2" src="ekran/site/en-chill-now.jpg" width="1600" height="933" alt="Soundify player in the Chill Vibes theme" loading="lazy" decoding="async">
+      <picture><source type="image/webp" srcset="ekran/site/en-gece-now.webp"><img src="ekran/site/en-gece-now.jpg" width="1600" height="933" class="on" data-th="0" alt="Soundify player in the Night theme" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/webp" srcset="ekran/site/en-gunduz-now.webp"><img src="ekran/site/en-gunduz-now.jpg" width="1600" height="933" data-th="1" alt="Soundify player in the Day theme" loading="lazy" decoding="async"></picture>
+      <picture><source type="image/webp" srcset="ekran/site/en-chill-now.webp"><img src="ekran/site/en-chill-now.jpg" width="1600" height="933" data-th="2" alt="Soundify player in the Chill Vibes theme" loading="lazy" decoding="async"></picture>
     </div>
-    <ul class="th-notes"><li><b>Automatic</b> Night when your system is dark, Day when it is light.</li><li><b>Accent colour</b> From the theme, a colour you pick, or the cover of the song that is playing.</li><li><b>Your own themes</b> Copy a theme, change the colours in the file, and Soundify applies it as soon as you save.</li></ul>
+    <ul class="th-notes"><li><b>Automatic</b> Night when your system is dark, Day when it is light.</li><li><b>Accent colour</b> From the theme, a colour you pick, or the cover of the song that is playing.</li><li><b>Your own themes</b> Copy a theme, change the colours in the file, and Soundify applies it as soon as you save.</li><li><b>Chill Vibes, your way</b> Choose its accent (the Soundify logo colours too), black or colourful play buttons, the background, the banner and how round the corners are.</li></ul>
+  </div>
+</section>
+
+<section class="sec s-faq" id="faq">
+  <header class="sec-head rv"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></header>
+  <div class="faq rv">
+    <details class="qa"><summary>Do I need Spotify Premium?</summary><p>For Spotify, yes: playback needs your own Premium account. SoundCloud works with a free account, your own files need no account at all, and you can use just one of the two.</p></details>
+    <details class="qa"><summary>Is Soundify free?</summary><p>Yes. There are no ads, no subscription and no account with us.</p></details>
+    <details class="qa"><summary>Does it play lossless audio?</summary><p>Your own FLAC, ALAC, WAV and AIFF files play untouched. Spotify streams top out at 320 kbps, because Spotify gives lossless only to its own apps.</p></details>
+    <details class="qa"><summary>Is there a Linux, Intel Mac or phone version?</summary><p>Not yet. Soundify runs on Apple Silicon Macs with macOS 12 or later and on 64-bit Windows 10 and 11.</p></details>
+    <details class="qa"><summary>Why does my computer warn me the first time?</summary><p>The app is not signed with a paid Apple or Microsoft certificate. On macOS open System Settings → Privacy &amp; Security and press Open Anyway; on Windows choose More info → Run anyway. Installing with Homebrew skips the warning on macOS.</p></details>
+    <details class="qa"><summary>Does Soundify see my passwords?</summary><p>No. Spotify sign-in happens on Spotify's own page in your browser, and Soundify keeps only the key that comes back. Your history, statistics and settings stay on your computer.</p></details>
+    <details class="qa"><summary>Is it made by Spotify or SoundCloud?</summary><p>No. Soundify is an independent app for personal use. Music is streamed, never downloaded or stored.</p></details>
   </div>
 </section>
 
@@ -204,7 +207,7 @@
       <h2>Looking for one player<br>for all your music?</h2>
       <a class="pill pill-lg" href="download/">Download Soundify</a>
     </div>
-    <figure class="win win-final"><img src="ekran/site/en-gece-now.jpg" width="1600" height="933" alt="Soundify full player with album art and controls" loading="lazy" decoding="async"></figure>
+    <figure class="win win-final"><picture><source type="image/webp" srcset="ekran/site/en-gece-now.webp"><img src="ekran/site/en-gece-now.jpg" width="1600" height="933" alt="Soundify full player with album art and controls" loading="lazy" decoding="async"></picture></figure>
   </div>
 </section>
 
@@ -213,7 +216,7 @@
 <footer class="foot">
   <a class="logo" href="./"><svg class="mark" viewBox="96 118 318 276" aria-hidden="true"><path class="m-c" d="M216.69,141.24 A115.02,115.02 0 0 0 216.69,370.76 L216.69,324.57 A69.01,69.01 0 0 1 216.69,187.43 Z"/><path class="m-1" d="M233.60,202.08 A54.69,54.69 0 0 1 233.60,309.92 Z"/><path class="m-2" d="M294.81,163.33 A116.32,116.32 0 0 1 294.81,348.67 Z"/><path class="m-3" d="M356.44,136.59 A177.95,177.95 0 0 1 356.44,375.41 Z"/></svg>SOUNDIFY</a>
   <div class="brew-wrap"><span class="brew-cap">Install with Homebrew</span><div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="Copied">Copy</button></div></div>
-  <nav class="foot-links"><a href="./download/versions/">All releases</a><a href="https://github.com/sar0o/soundify-releases">GitHub</a><a href="tr/" hreflang="tr">Türkçe</a></nav>
+  <div class="foot-end"><nav class="foot-links"><a href="./download/versions/">All releases</a><a href="https://github.com/sar0o/soundify-releases">GitHub</a><a href="tr/" hreflang="tr">Türkçe</a></nav><div class="pal" role="group" aria-label="Colour palette"><button type="button" data-pal="lime" aria-pressed="true" aria-label="Lime" title="Lime"></button><button type="button" data-pal="soundify" aria-pressed="false" aria-label="Soundify" title="Soundify"></button></div></div>
   <p class="foot-note">Soundify is not affiliated with Spotify or SoundCloud. Spotify playback needs your own Premium account.</p>
 </footer>
 

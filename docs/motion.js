@@ -40,6 +40,21 @@
     var w = Math.round(r.width * dpr);
     if (w && w !== this.w) { this.w = w; this.cv.width = w; this.cv.height = Math.round(r.height * dpr); }
   };
+  // Renkler sayfanın paletinden (--acc-rgb, --hi-rgb); palet değişince yeniden okunur.
+  var PAL = {};
+  function readPal() {
+    var cs = getComputedStyle(document.documentElement);
+    var rgb = function (k, d) { var v = cs.getPropertyValue(k).split(',').map(Number); return v.length === 3 && !v.some(isNaN) ? v : d; };
+    PAL.a = rgb('--acc-rgb', [141, 198, 63]);
+    PAL.h = rgb('--hi-rgb', [200, 242, 122]);
+    var soundify = document.documentElement.dataset.palette === 'soundify';
+    PAL.d0 = soundify ? '#11112a' : '#151d0e';
+    PAL.d1 = soundify ? '#07070d' : '#080a07';
+  }
+  readPal();
+  document.documentElement.addEventListener('sfy-pal', readPal);
+  function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
+
   Spectrum.prototype.draw = function (dt) {
     this.size();
     var ctx = this.ctx, W = this.cv.width, H = this.cv.height;
@@ -51,8 +66,8 @@
     ctx.clearRect(0, 0, W, H);
 
     var halo = ctx.createRadialGradient(cx, cy, r0 * .9, cx, cy, R);
-    halo.addColorStop(0, 'rgba(141,198,63,' + (.10 + .10 * beat).toFixed(3) + ')');
-    halo.addColorStop(1, 'rgba(141,198,63,0)');
+    halo.addColorStop(0, rgba(PAL.a, (.10 + .10 * beat).toFixed(3)));
+    halo.addColorStop(1, rgba(PAL.a, 0));
     ctx.fillStyle = halo;
     ctx.fillRect(0, 0, W, H);
 
@@ -66,25 +81,26 @@
       var len = R * (.05 + .34 * k * k);
       var ang = i / N * Math.PI * 2 - Math.PI / 2;
       var c = Math.cos(ang), s = Math.sin(ang), r1 = r0 + R * .03;
-      ctx.strokeStyle = 'rgba(' + (141 + 59 * k | 0) + ',' + (198 + 44 * k | 0) + ',' + (63 + 59 * k | 0) + ',' + (.35 + .65 * k).toFixed(3) + ')';
+      var A = PAL.a, B = PAL.h;
+      ctx.strokeStyle = rgba([A[0] + (B[0] - A[0]) * k | 0, A[1] + (B[1] - A[1]) * k | 0, A[2] + (B[2] - A[2]) * k | 0], (.35 + .65 * k).toFixed(3));
       ctx.beginPath();
       ctx.moveTo(cx + c * r1, cy + s * r1);
       ctx.lineTo(cx + c * (r1 + len), cy + s * (r1 + len));
       ctx.stroke();
     }
 
-    // İç disk: koyu cam, ince lime çerçeve, vuruşla nefes alan merkez.
+    // İç disk: koyu cam, ince vurgu çerçevesi, vuruşla nefes alan merkez.
     var disc = ctx.createRadialGradient(cx, cy - r0 * .3, r0 * .1, cx, cy, r0);
-    disc.addColorStop(0, '#151d0e');
-    disc.addColorStop(1, '#080a07');
+    disc.addColorStop(0, PAL.d0);
+    disc.addColorStop(1, PAL.d1);
     ctx.fillStyle = disc;
     ctx.beginPath(); ctx.arc(cx, cy, r0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(200,242,122,.45)';
+    ctx.strokeStyle = rgba(PAL.h, .45);
     ctx.lineWidth = Math.max(1, R * .006);
     ctx.stroke();
     var core = ctx.createRadialGradient(cx, cy, 0, cx, cy, r0 * .55);
-    core.addColorStop(0, 'rgba(200,242,122,' + (.22 + .3 * beat).toFixed(3) + ')');
-    core.addColorStop(1, 'rgba(200,242,122,0)');
+    core.addColorStop(0, rgba(PAL.h, (.22 + .3 * beat).toFixed(3)));
+    core.addColorStop(1, rgba(PAL.h, 0));
     ctx.fillStyle = core;
     ctx.beginPath(); ctx.arc(cx, cy, r0 * .55, 0, Math.PI * 2); ctx.fill();
   };

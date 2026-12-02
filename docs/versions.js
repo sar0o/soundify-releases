@@ -26,11 +26,20 @@
         return;
       }
       if (list) { out.push('</ul>'); list = false; }
-      if ((m = line.match(/^#{1,4}\s+(.*)/))) out.push('<h3>' + inline(m[1]) + '</h3>');
+      if (/^\s*(-{3,}|\*{3,})\s*$/.test(line)) out.push('<hr>');
+      else if ((m = line.match(/^#{1,4}\s+(.*)/))) out.push('<h3>' + inline(m[1]) + '</h3>');
       else if (line.trim()) out.push('<p>' + inline(line.trim()) + '</p>');
     });
     if (list) out.push('</ul>');
     return out.join('');
+  }
+  // Sürüm notları sayfanın dilinde (docs/notes/<dil>.json); GitHub'daki metin yalnız yedek.
+  var NOTES = null;
+  function notesHtml(items, icons) {
+    return '<ul class="rn">' + items.map(function (it) {
+      var d = esc(it.d).replace(/`([^`]+)`/g, '<code>$1</code>');
+      return '<li><span class="rn-ic" aria-hidden="true">' + (icons[it.i] || '') + '</span><div>' + (it.t ? '<b>' + esc(it.t) + '</b>' : '') + '<p>' + d + '</p></div></li>';
+    }).join('') + '</ul>';
   }
   function mb(n) { return n < 1048576 ? Math.max(1, Math.round(n / 1024)) + ' KB' : (n / 1048576).toFixed(n > 104857600 ? 0 : 1) + ' MB'; }
   function date(iso) {
@@ -59,7 +68,8 @@
     }).join('');
     var page = safe(rel.html_url);
     if (page) dl += '<a class="v-gh" href="' + esc(page) + '">' + esc(L.page) + ' ↗</a>';
-    var notes = rel.body ? md(rel.body) : '<p class="muted">' + esc(L.nonotes) + '</p>';
+    var hit = NOTES && NOTES.versions.filter(function (x) { return x.v === v; })[0];
+    var notes = hit ? notesHtml(hit.items, NOTES.icons) : rel.body ? md(rel.body) : '<p class="muted">' + esc(L.nonotes) + '</p>';
     return '<article class="ver' + (latest ? ' ver-latest' : '') + '" id="v' + v + '">' +
       '<header class="v-head"><h2>' + v + '</h2>' + tags + '<time datetime="' + esc(rel.published_at || '') + '">' + esc(date(rel.published_at)) + '</time></header>' +
       '<div class="v-dls">' + dl + '</div>' +
@@ -78,12 +88,19 @@
     }).join('');
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   }
-  function fail() { box.replaceChildren(document.getElementById('v-fail').content.cloneNode(true)); }
+  // GitHub'a ulaşılamazsa derlemede yazılmış liste kalır; o da yoksa GitHub'a yönlendirilir.
+  function fail() {
+    if (box.querySelector('.ver')) return;
+    box.replaceChildren(document.getElementById('v-fail').content.cloneNode(true));
+  }
 
   var cached = null;
   try { cached = JSON.parse(sessionStorage.getItem('sfy-rels') || 'null'); } catch (e) { cached = null; }
+  var notesReady = window.fetch
+    ? fetch(L.src).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) { NOTES = j; }, function () {})
+    : { then: function (f) { f(); } };
   if (cached && Date.now() - cached.at < 10 * 60 * 1000) {
-    show(cached.rels);
+    notesReady.then(function () { show(cached.rels); });
   } else if (window.fetch) {
     var ctl = window.AbortController ? new AbortController() : null;
     if (ctl) setTimeout(function () { ctl.abort(); }, 8000);
@@ -94,7 +111,7 @@
           return { tag_name: r.tag_name, name: r.name, published_at: r.published_at, body: r.body, html_url: r.html_url, draft: r.draft, prerelease: r.prerelease,
             assets: (r.assets || []).map(function (a) { return { name: a.name, size: a.size, browser_download_url: a.browser_download_url }; }) };
         });
-        show(rels);
+        notesReady.then(function () { show(rels); });
         try { sessionStorage.setItem('sfy-rels', JSON.stringify({ at: Date.now(), rels: rels })); } catch (e) { /* özel pencere */ }
       })
       .catch(fail);

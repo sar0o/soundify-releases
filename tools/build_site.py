@@ -8,6 +8,8 @@ import os
 import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Sitenin kök adresi. Alan adı alınınca yalnız burası (ve docs/CNAME) değişir.
+BASE = "https://sar0o.github.io/soundify-releases/"
 DL = "https://github.com/sar0o/soundify-releases/releases/latest"
 REL = "https://github.com/sar0o/soundify-releases/releases"
 GH = "https://github.com/sar0o/soundify-releases"
@@ -48,6 +50,7 @@ TEXT = {
         "th_n1": "<b>Automatic</b> Night when your system is dark, Day when it is light.",
         "th_n2": "<b>Accent colour</b> From the theme, a colour you pick, or the cover of the song that is playing.",
         "th_n3": "<b>Your own themes</b> Copy a theme, change the colours in the file, and Soundify applies it as soon as you save.",
+        "th_n4": "<b>Chill Vibes, your way</b> Choose its accent (the Soundify logo colours too), black or colourful play buttons, the background, the banner and how round the corners are.",
         "m_k": "Features", "m_h": "And everything else",
         "m_p": "The parts you notice after a week of using it.",
         "s1_h": "Word-synced lyrics", "s1_p": "Timed lyrics from Spotify, LRCLIB, NetEase and Genius follow the song as it plays. If a line is late, tap along once and the timing is fixed for good.",
@@ -63,6 +66,7 @@ TEXT = {
         "f7_h": "Extensions", "f7_p": "Discord status, Last.fm scrobbling, a desktop lyrics window and a transparent now-playing card for OBS.",
         "f8_h": "Command palette", "f8_p": "Type an action, page, list or setting and go there. Every shortcut can be changed, and there is a mini player.",
         "f9_h": "Updates itself", "f9_p": "New versions install on their own, after each download is checked against its SHA-256 sum and Ed25519 signature.",
+        "q_k": "FAQ", "q_h": "Questions, answered",
         "f_h": "Looking for one player<br>for all your music?",
         "foot_brew": "Install with Homebrew",
         "foot_copy": "Copy", "foot_copied": "Copied",
@@ -104,6 +108,7 @@ TEXT = {
         "th_n1": "<b>Otomatik</b> Sistem koyuysa Gece, açıksa Gündüz.",
         "th_n2": "<b>Vurgu rengi</b> Temanın rengi, senin seçtiğin bir renk ya da çalan şarkının kapağı.",
         "th_n3": "<b>Kendi temaların</b> Bir temayı kopyala, dosyadaki renkleri değiştir; kaydettiğin anda Soundify uygular.",
+        "th_n4": "<b>Chill Vibes sana göre</b> Vurgusunu (Soundify logosunun renkleri de var), siyah ya da renkli oynat düğmelerini, zemini, afişi ve köşelerin yuvarlaklığını seç.",
         "m_k": "Özellikler", "m_h": "Gerisi de var",
         "m_p": "Bir hafta kullandıktan sonra fark ettiğin şeyler.",
         "s1_h": "Kelimesi kelimesine sözler", "s1_p": "Spotify, LRCLIB, NetEase ve Genius'tan zamanlı sözler şarkıyla birlikte akar. Bir satır geç kalıyorsa bir kez tempoya dokun, zamanlama kalıcı olarak düzelsin.",
@@ -119,6 +124,7 @@ TEXT = {
         "f7_h": "Eklentiler", "f7_p": "Discord durumu, Last.fm scrobble, masaüstü söz penceresi ve OBS için saydam bir şimdi çalıyor kartı.",
         "f8_h": "Komut paleti", "f8_p": "Bir eylem, sayfa, liste ya da ayar yaz ve oraya git. Bütün kısayollar değiştirilebilir; bir de mini oynatıcı var.",
         "f9_h": "Kendini günceller", "f9_p": "Yeni sürüm kendiliğinden kurulur; her indirme önce SHA-256 özetine ve Ed25519 imzasına karşı denetlenir.",
+        "q_k": "SSS", "q_h": "Sık sorulanlar",
         "f_h": "Bütün müziğin için<br>tek oynatıcı mı arıyorsun?",
         "foot_brew": "Homebrew ile kur",
         "foot_copy": "Kopyala", "foot_copied": "Kopyalandı",
@@ -128,7 +134,26 @@ TEXT = {
 }
 
 # Uygulama penceresi (gerçek ekran görüntüsü).
-WIN = """<figure class="win [[cls]]"><img src="[[root]]ekran/site/[[lang]]-[[img]].jpg" width="1600" height="933" alt="[[alt]]"[[lazy]]></figure>"""
+WIN = """<figure class="win [[cls]]"><picture><source type="image/webp" srcset="[[root]]ekran/site/[[lang]]-[[img]].webp"><img src="[[root]]ekran/site/[[lang]]-[[img]].jpg" width="1600" height="933" alt="[[alt]]"[[lazy]]></picture></figure>"""
+
+
+def pic(img, attrs):
+    """Ekran görüntüsü: WebP (yaklaşık %40 küçük), desteklemeyen tarayıcıya JPG."""
+    return (f'<picture><source type="image/webp" srcset="[[root]]ekran/site/[[lang]]-{img}.webp">'
+            f'<img src="[[root]]ekran/site/[[lang]]-{img}.jpg" width="1600" height="933" {attrs}></picture>')
+
+
+def make_webp():
+    """docs/ekran/site/*.jpg → .webp (yalnız eksik ya da eskiyse)."""
+    from PIL import Image
+    d = os.path.join(ROOT, "docs/ekran/site")
+    for n in sorted(os.listdir(d)):
+        if not n.endswith(".jpg"):
+            continue
+        src, dst = os.path.join(d, n), os.path.join(d, n[:-4] + ".webp")
+        if not os.path.exists(dst) or os.path.getmtime(dst) < os.path.getmtime(src):
+            Image.open(src).save(dst, "WEBP", quality=80, method=6)
+            print("webp:", n[:-4])
 
 
 def win(cls, img, alt):
@@ -177,19 +202,177 @@ FEAT_ICONS = [
 ]
 
 
+# Sürüm notlarının etiket ikonları ([ikon] → çizgi ikon). Kaynak: soundify/assets/yenilikler/<dil>.md
+NOTE_ICONS = {
+    "istatistik": ICONS["t2"],
+    "soz": ICONS["t3"],
+    "ses": FEAT_ICONS[1],
+    "telefon": FEAT_ICONS[0],
+    "guncelle": FEAT_ICONS[8],
+    "kilit": '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+    "hiz": '<svg viewBox="0 0 24 24"><path d="M13.5 3 5.5 13.5h6l-1 7.5 8-10.5h-6z"/></svg>',
+    "sihir": '<svg viewBox="0 0 24 24"><path d="M12 3.5l1.6 4.9 4.9 1.6-4.9 1.6L12 16.5l-1.6-4.9L5.5 10l4.9-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
+    "guvenlik": '<svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M9 12l2 2 4-4"/></svg>',
+    "duzelt": '<svg viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9l-8.8 8.8a2.1 2.1 0 0 1-3-3l8.8-8.8a4 4 0 0 0-1.9-1.9z"/></svg>',
+}
+NOTES_SRC = os.path.join(os.path.dirname(ROOT), "soundify", "assets", "yenilikler")
+
+
+def load_notes(lang):
+    """Uygulamanın "Yenilikler" dosyasını okur: [{"v": "0.5.5", "items": [{"i", "t", "d"}]}], en yenisi başta.
+    Kaynak yoksa (başka bir makinede derleme) daha önce yazılmış docs/notes/<dil>.json kullanılır."""
+    import json
+    src = os.path.join(NOTES_SRC, f"{lang}.md")
+    if not os.path.exists(src):
+        with open(os.path.join(ROOT, f"docs/notes/{lang}.json")) as f:
+            return json.load(f)["versions"]
+    out, cur = [], None
+    for line in open(src, encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("## "):
+            cur = {"v": line[3:].strip(), "items": []}
+            out.append(cur)
+        elif line.startswith("- ") and cur is not None:
+            m = re.match(r"- \[(\w+)\]\s*(.*)", line)
+            icon, rest = (m.group(1), m.group(2)) if m else ("", line[2:])
+            title, sep, desc = rest.partition(": ")
+            if not sep:
+                title, desc = "", rest
+            cur["items"].append({"i": icon if icon in NOTE_ICONS else "", "t": title.strip(), "d": desc.strip()})
+    return out
+
+
+def write_notes(lang, versions):
+    import json
+    path = os.path.join(ROOT, f"docs/notes/{lang}.json")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"icons": NOTE_ICONS, "versions": versions}, f, ensure_ascii=False, separators=(",", ":"))
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def notes_html(items):
+    """Bir sürümün notları; download.js ve versions.js aynı biçimi üretir."""
+    rows = []
+    for it in items:
+        ic = NOTE_ICONS.get(it["i"], "")
+        head = f"<b>{esc(it['t'])}</b>" if it["t"] else ""
+        desc = re.sub(r"`([^`]+)`", r"<code>\1</code>", esc(it["d"]))
+        rows.append(f'<li><span class="rn-ic" aria-hidden="true">{ic}</span><div>{head}<p>{desc}</p></div></li>')
+    return '<ul class="rn">' + "".join(rows) + "</ul>"
+
+
+def released():
+    """Bu depodaki sürüm etiketleri (yeniden eskiye): yayımlanmamış bir notun sürümü sayfada görünmesin."""
+    import subprocess
+    try:
+        tags = subprocess.run(["git", "-C", ROOT, "tag", "-l", "v*"], capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    key = lambda t: tuple(int(x) if x.isdigit() else 0 for x in t[1:].split("."))
+    return [t[1:] for t in sorted(tags, key=key, reverse=True)]
+
+
+NOTES = {}
+RELEASED = []
+
+
+# Sık sorulanlar: sayfada açılır liste, <head>'de FAQPage. Cevaplar README'deki bilgilerle aynı.
+FAQ = {
+    "en": [
+        ("Do I need Spotify Premium?", "For Spotify, yes: playback needs your own Premium account. SoundCloud works with a free account, your own files need no account at all, and you can use just one of the two."),
+        ("Is Soundify free?", "Yes. There are no ads, no subscription and no account with us."),
+        ("Does it play lossless audio?", "Your own FLAC, ALAC, WAV and AIFF files play untouched. Spotify streams top out at 320 kbps, because Spotify gives lossless only to its own apps."),
+        ("Is there a Linux, Intel Mac or phone version?", "Not yet. Soundify runs on Apple Silicon Macs with macOS 12 or later and on 64-bit Windows 10 and 11."),
+        ("Why does my computer warn me the first time?", "The app is not signed with a paid Apple or Microsoft certificate. On macOS open System Settings → Privacy &amp; Security and press Open Anyway; on Windows choose More info → Run anyway. Installing with Homebrew skips the warning on macOS."),
+        ("Does Soundify see my passwords?", "No. Spotify sign-in happens on Spotify's own page in your browser, and Soundify keeps only the key that comes back. Your history, statistics and settings stay on your computer."),
+        ("Is it made by Spotify or SoundCloud?", "No. Soundify is an independent app for personal use. Music is streamed, never downloaded or stored."),
+    ],
+    "tr": [
+        ("Spotify Premium gerekiyor mu?", "Spotify için evet: çalmak için kendi Premium hesabın gerekir. SoundCloud ücretsiz hesapla çalışır, kendi dosyaların için hesap bile gerekmez; ikisinden yalnız birini de kullanabilirsin."),
+        ("Soundify ücretsiz mi?", "Evet. Reklam yok, abonelik yok, bize hesap açmak yok."),
+        ("Kayıpsız ses çalıyor mu?", "Kendi FLAC, ALAC, WAV ve AIFF dosyaların dokunulmadan çalar. Spotify akışları en fazla 320 kbps'tir; Spotify kayıpsız sesi yalnız kendi uygulamalarına veriyor."),
+        ("Linux, Intel Mac ya da telefon sürümü var mı?", "Henüz yok. Soundify macOS 12 ve üstü Apple Silicon Mac'lerde ve 64 bit Windows 10 ile 11'de çalışır."),
+        ("İlk açılışta bilgisayarım neden uyarıyor?", "Uygulama ücretli bir Apple ya da Microsoft sertifikasıyla imzalı değil. macOS'ta Sistem Ayarları → Gizlilik ve Güvenlik'i aç ve Yine de aç'a bas; Windows'ta Ek bilgi → Yine de çalıştır'ı seç. Homebrew ile kurarsan macOS'ta uyarı çıkmaz."),
+        ("Soundify şifremi görüyor mu?", "Hayır. Spotify girişi tarayıcında Spotify'ın kendi sayfasında olur; Soundify yalnız dönen anahtarı saklar. Geçmişin, istatistiklerin ve ayarların kendi bilgisayarında kalır."),
+        ("Spotify ya da SoundCloud'un uygulaması mı?", "Hayır. Soundify kişisel kullanım için bağımsız bir uygulama. Müzik akış olarak çalar; hiçbir zaman indirilmez ya da saklanmaz."),
+    ],
+}
+
+
+def faq_html(lang):
+    return "\n".join(f'    <details class="qa"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ[lang])
+
+
+def unent(s):
+    return s.replace("&amp;", "&")
+
+
+def ld_script(graph):
+    import json
+    return ('<script type="application/ld+json">\n'
+            + json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, separators=(",", ":"))
+            + "\n</script>\n")
+
+
+AUTHOR = {"@type": "Person", "@id": BASE + "#author", "name": "sar0o", "url": "https://github.com/sar0o"}
+
+
+def app_ld(lang, app=None):
+    """SoftwareApplication: ana sayfada head-<dil>.html'deki metinlerin üstüne sürüm, yazar ve ekran görüntüleri eklenir."""
+    top = latest(lang)
+    home = BASE if lang == "en" else BASE + "tr/"
+    app = dict(app or {"@type": "SoftwareApplication", "name": "Soundify", "url": home,
+                       "applicationCategory": "MultimediaApplication",
+                       "operatingSystem": "macOS 12+ (Apple Silicon), Windows 10, Windows 11",
+                       "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
+    app["@id"] = BASE + "#app"
+    app["softwareVersion"] = top["v"]
+    app["releaseNotes"] = BASE + ("download/versions/" if lang == "en" else "tr/indir/surumler/")
+    app["screenshot"] = [BASE + f"ekran/site/{lang}-{n}.jpg" for n in ("gece-home", "gece-now", "chill-home", "gece-lyrics")]
+    app["author"] = AUTHOR
+    app["downloadUrl"] = BASE + ("download/" if lang == "en" else "tr/indir/")
+    app["softwareRequirements"] = "Spotify Premium for Spotify playback; a free SoundCloud account for SoundCloud" if lang == "en" else "Spotify çalmak için Spotify Premium; SoundCloud için ücretsiz SoundCloud hesabı"
+    app["isAccessibleForFree"] = True
+    return app
+
+
+def page_ld(t, lang, versions=False):
+    """İndirme ve sürümler sayfaları: uygulama + sayfa yolu (BreadcrumbList)."""
+    home = BASE if lang == "en" else BASE + "tr/"
+    dl = BASE + ("download/" if lang == "en" else "tr/indir/")
+    crumbs = [("Soundify", home), (DL_TEXT[lang]["d_h"], dl)]
+    if versions:
+        crumbs.append((t["v_h"], t["url"]))
+    bc = {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]}
+    return ld_script([app_ld(lang), bc])
+
+
 def feats():
     return "\n".join(
         f'    <li class="rv" style="--k:{i % 3}">{ic}<h3>[[f{i + 1}_h]]</h3><p>[[f{i + 1}_p]]</p></li>'
         for i, ic in enumerate(FEAT_ICONS))
 
 
+def th_imgs():
+    rows = []
+    for i, img in enumerate(("gece-now", "gunduz-now", "chill-now")):
+        on = 'class="on" ' if i == 0 else ""
+        rows.append(pic(img, on + 'data-th="%d" alt="[[th_a%d]]" loading="lazy" decoding="async"' % (i, i + 1)))
+    return "\n      ".join(rows)
+
+
 def shot(img, alt):
-    return (f'<figure class="shot"><img src="[[root]]ekran/site/[[lang]]-{img}.jpg" width="1600" height="933" '
-            f'alt="[[{alt}]]" loading="lazy" decoding="async"></figure>')
+    attrs = 'alt="[[' + alt + ']]" loading="lazy" decoding="async"'
+    return '<figure class="shot">' + pic(img, attrs) + "</figure>"
 
 
 BODY = """<body>
-<script>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');setTimeout(function(){document.documentElement.classList.add('go')},2500)</script>
+[[BOOT]]
 <a class="skip" href="#main">[[skip]]</a>
 
 <header class="nav" id="nav">
@@ -198,6 +381,7 @@ BODY = """<body>
     <a href="[[home]]#more">[[n1]]</a><a href="[[home]]#themes">[[n2]]</a><a href="[[home]]#privacy">[[n3]]</a><a href="[[home]]#library">[[n4]]</a><a href="[[VERS]]">[[n5]]</a>
   </nav>
   <div class="nav-end">
+    <div class="pal" role="group" aria-label="[[pal_aria]]"><button type="button" data-pal="lime" aria-pressed="true" aria-label="Lime" title="Lime"></button><button type="button" data-pal="soundify" aria-pressed="false" aria-label="Soundify" title="Soundify"></button></div>
     <a class="lang" href="[[other]]" hreflang="[[other_lang]]" aria-label="[[other_name]]">[[other_label]]</a>
     <a class="login" href="[[GH]]">[[github]]</a>
     <a class="pill pill-sm" href="[[DL]]">[[cta]]</a>
@@ -250,7 +434,7 @@ BODY = """<body>
         <figcaption>[[d_c1]]</figcaption>
       </figure>
       <figure class="mini mini-b">
-        <div class="mini-art mem"><b class="big">[[d_v2]]</b><div class="mem-win"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8dc63f" stop-opacity=".35"/><stop offset="1" stop-color="#8dc63f" stop-opacity="0"/></linearGradient></defs><path class="mem-area" d="[[MEM_AREA]]"/><path class="mem-line" d="[[MEM_LINE]]"/></svg></div></div>
+        <div class="mini-art mem"><b class="big">[[d_v2]]</b><div class="mem-win"><svg viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:var(--lime)" stop-opacity=".35"/><stop offset="1" style="stop-color:var(--lime)" stop-opacity="0"/></linearGradient></defs><path class="mem-area" d="[[MEM_AREA]]"/><path class="mem-line" d="[[MEM_LINE]]"/></svg></div></div>
         <figcaption>[[d_c2]]</figcaption>
       </figure>
     </div>
@@ -321,11 +505,16 @@ BODY = """<body>
       <button type="button" class="th-tab" data-th="2" aria-pressed="false"><i class="sw sw-2"></i>[[th_3]]</button>
     </div>
     <div class="th-stage">
-      <img class="on" data-th="0" src="[[root]]ekran/site/[[lang]]-gece-now.jpg" width="1600" height="933" alt="[[th_a1]]" loading="lazy" decoding="async">
-      <img data-th="1" src="[[root]]ekran/site/[[lang]]-gunduz-now.jpg" width="1600" height="933" alt="[[th_a2]]" loading="lazy" decoding="async">
-      <img data-th="2" src="[[root]]ekran/site/[[lang]]-chill-now.jpg" width="1600" height="933" alt="[[th_a3]]" loading="lazy" decoding="async">
+      [[TH_IMGS]]
     </div>
-    <ul class="th-notes"><li>[[th_n1]]</li><li>[[th_n2]]</li><li>[[th_n3]]</li></ul>
+    <ul class="th-notes"><li>[[th_n1]]</li><li>[[th_n2]]</li><li>[[th_n3]]</li><li>[[th_n4]]</li></ul>
+  </div>
+</section>
+
+<section class="sec s-faq" id="faq">
+  <header class="sec-head rv"><span class="eyebrow">[[q_k]]</span><h2>[[q_h]]</h2></header>
+  <div class="faq rv">
+[[FAQ]]
   </div>
 </section>
 
@@ -345,7 +534,7 @@ BODY = """<body>
 <footer class="foot">
   <a class="logo" href="[[home]]">[[LOGO]]SOUNDIFY</a>
   <div class="brew-wrap"><span class="brew-cap">[[foot_brew]]</span><div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="[[foot_copied]]">[[foot_copy]]</button></div></div>
-  <nav class="foot-links"><a href="[[VERS]]">[[foot_rel]]</a><a href="[[GH]]">GitHub</a><a href="[[other]]" hreflang="[[other_lang]]">[[other_name]]</a></nav>
+  <div class="foot-end"><nav class="foot-links"><a href="[[VERS]]">[[foot_rel]]</a><a href="[[GH]]">GitHub</a><a href="[[other]]" hreflang="[[other_lang]]">[[other_name]]</a></nav><div class="pal" role="group" aria-label="[[pal_aria]]"><button type="button" data-pal="lime" aria-pressed="true" aria-label="Lime" title="Lime"></button><button type="button" data-pal="soundify" aria-pressed="false" aria-label="Soundify" title="Soundify"></button></div></div>
   <p class="foot-note">[[foot_note]]</p>
 </footer>
 
@@ -355,7 +544,7 @@ BODY = """<body>
 """
 
 
-HEAD_OPEN = """<script>document.documentElement.classList.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('rm');setTimeout(function(){document.documentElement.classList.add('go')},2500)</script>"""
+HEAD_OPEN = r"""<script>(function(d){var c=d.classList,k='sfy-pal',p;c.replace('no-js','js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('rm');setTimeout(function(){c.add('go')},2500);try{p=localStorage.getItem(k)}catch(e){}if(p==='soundify')d.dataset.palette=p;function sync(){var v=d.dataset.palette||'lime';[].forEach.call(document.querySelectorAll('[data-pal]'),function(b){b.setAttribute('aria-pressed',String(b.dataset.pal===v))})}document.addEventListener('DOMContentLoaded',sync);document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-pal]');if(!b)return;var v=b.dataset.pal;if(v==='soundify')d.dataset.palette=v;else delete d.dataset.palette;try{localStorage.setItem(k,v)}catch(x){}sync();d.dispatchEvent(new CustomEvent('sfy-pal'))})})(document.documentElement)</script>"""
 
 DL_TEXT = {
     "en": {
@@ -363,7 +552,7 @@ DL_TEXT = {
         "other": "../tr/indir/", "other_label": "TR", "other_name": "Türkçe", "lang": "en",
         "title": "Download Soundify for macOS and Windows",
         "desc": "Download the latest Soundify for macOS (Apple Silicon) or Windows 10 and 11. Free, native, about 30–40 MB of memory on Windows.",
-        "url": "https://sar0o.github.io/soundify-releases/download/",
+        "url": BASE + "download/",
         "d_h": "Download Soundify",
         "d_sub": "Spotify and SoundCloud in one native player. Free, no account with us, no ads.",
         "d_ver": "Latest version", "d_ver_tpl": "Version {v} · {d}",
@@ -392,7 +581,7 @@ DL_TEXT = {
         "other": "../../download/", "other_label": "EN", "other_name": "English", "lang": "tr",
         "title": "Soundify'ı indir: macOS ve Windows",
         "desc": "Soundify'ın son sürümünü macOS (Apple Silicon) ya da Windows 10 ve 11 için indir. Ücretsiz, yerel; Windows'ta 30–40 MB bellek.",
-        "url": "https://sar0o.github.io/soundify-releases/tr/indir/",
+        "url": BASE + "tr/indir/",
         "d_h": "Soundify'ı indir",
         "d_sub": "Spotify ve SoundCloud tek yerel oynatıcıda. Ücretsiz, bize hesap açmak yok, reklam yok.",
         "d_ver": "Son sürüm", "d_ver_tpl": "Sürüm {v} · {d}",
@@ -452,8 +641,8 @@ DL_MAIN = """<main id="main" class="dl">
 </section>
 
 <section class="dl-notes">
-  <h2 id="notes-h">[[d_notes_h]]</h2>
-  <div class="notes" id="notes"><p class="muted">[[d_notes_load]]</p></div>
+  <h2 id="notes-h">[[d_notes_h]] <span id="notes-v">· [[LATEST]]</span></h2>
+  <div class="notes" id="notes" data-src="[[root]]notes/[[lang]].json" data-v="[[LATEST]]">[[NOTES_HTML]]</div>
   <template id="notes-fail"><p class="muted">[[d_notes_fail]]</p></template>
 </section>
 
@@ -472,7 +661,7 @@ VER_TEXT = {
         "other": "../../tr/indir/surumler/", "other_label": "TR", "other_name": "Türkçe", "lang": "en",
         "title": "All Soundify versions: download older releases",
         "desc": "Every Soundify release for macOS and Windows, with its date, downloads and release notes.",
-        "url": "https://sar0o.github.io/soundify-releases/download/versions/",
+        "url": BASE + "download/versions/",
         "v_h": "All versions",
         "v_sub": "Every Soundify release with its downloads and notes. The newest is at the top.",
         "v_back": "Latest version", "v_load": "Loading the releases…",
@@ -491,7 +680,7 @@ VER_TEXT = {
         "other": "../../../download/versions/", "other_label": "EN", "other_name": "English", "lang": "tr",
         "title": "Bütün Soundify sürümleri: eski sürümleri indir",
         "desc": "macOS ve Windows için bütün Soundify sürümleri; tarihleri, indirmeleri ve sürüm notlarıyla.",
-        "url": "https://sar0o.github.io/soundify-releases/tr/indir/surumler/",
+        "url": BASE + "tr/indir/surumler/",
         "v_h": "Bütün sürümler",
         "v_sub": "Soundify'ın her sürümü, indirmeleri ve notlarıyla. En yenisi en üstte.",
         "v_back": "Son sürüm", "v_load": "Sürümler yükleniyor…",
@@ -515,8 +704,8 @@ VER_MAIN = """<main id="main" class="dl vers">
   <p class="dl-alt"><a href="[[dlpage]]">← [[v_back]]</a></p>
 </section>
 <section class="vlist" id="vlist" aria-live="polite" data-latest="[[v_latest]]" data-pre="[[v_pre]]" data-notes="[[v_notes]]" data-nonotes="[[v_nonotes]]"
-  data-mac="[[v_mac]]" data-win="[[v_win]]" data-sums="[[v_sums]]" data-page="[[v_page]]">
-  <p class="muted vl-load">[[v_load]]</p>
+  data-mac="[[v_mac]]" data-win="[[v_win]]" data-sums="[[v_sums]]" data-page="[[v_page]]" data-src="[[root]]notes/[[lang]].json">
+[[VLIST]]
 </section>
 <template id="v-fail"><p class="muted vl-load">[[v_fail]]</p></template>
 <p class="v-foot"><span>[[v_warn]]</span><a href="[[REL]]">[[v_gh]] →</a></p>
@@ -524,8 +713,7 @@ VER_MAIN = """<main id="main" class="dl vers">
 """
 
 
-def dl_head(t, alt_en="https://sar0o.github.io/soundify-releases/download/",
-            alt_tr="https://sar0o.github.io/soundify-releases/tr/indir/"):
+def dl_head(t, alt_en=BASE + "download/", alt_tr=BASE + "tr/indir/", ld=""):
     return f"""<!doctype html>
 <html lang="{t['lang']}" class="no-js">
 <head>
@@ -540,17 +728,27 @@ def dl_head(t, alt_en="https://sar0o.github.io/soundify-releases/download/",
 <meta name="theme-color" content="#0B0C0A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Soundify">
+<meta property="og:locale" content="{'en_US' if t['lang'] == 'en' else 'tr_TR'}">
+<meta property="og:locale:alternate" content="{'tr_TR' if t['lang'] == 'en' else 'en_US'}">
 <meta property="og:url" content="{t['url']}">
 <meta property="og:title" content="{t['title']}">
 <meta property="og:description" content="{t['desc']}">
-<meta property="og:image" content="https://sar0o.github.io/soundify-releases/og.jpg">
+<meta property="og:image" content="{BASE}og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Soundify — Spotify + SoundCloud">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{t['title']}">
+<meta name="twitter:description" content="{t['desc']}">
+<meta name="twitter:image" content="{BASE}og.jpg">
 <link rel="icon" href="{t['root']}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{t['root']}apple-touch-icon.png">
+<link rel="manifest" href="{t['root']}site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Michroma&display=swap">
 <link rel="stylesheet" href="{t['root']}style.css">
-</head>
+{ld}</head>
 """
 
 
@@ -561,8 +759,18 @@ def fill(text, t):
     return text
 
 
+def latest(lang):
+    """Sayfada gösterilecek en yeni sürümün notları: yayımlanmış en yeni etiket (yoksa notların ilki)."""
+    by_v = {x["v"]: x for x in NOTES[lang]}
+    for v in RELEASED:
+        if v in by_v:
+            return by_v[v]
+    return NOTES[lang][0]
+
+
 def common(t, lang):
-    t.update(REL=REL, GH=GH, LOGO=LOGO, lang=lang, other_lang="tr" if lang == "en" else "en")
+    t.update(REL=REL, GH=GH, LOGO=LOGO, BOOT=HEAD_OPEN, lang=lang, other_lang="tr" if lang == "en" else "en",
+             pal_aria="Colour palette" if lang == "en" else "Renk paleti")
     t["VERS"] = t["home"] + ("download/versions/" if lang == "en" else "indir/surumler/")
     t["DL"] = t["dlpage"]
 
@@ -571,30 +779,39 @@ def render_dl(lang):
     t = dict(DL_TEXT[lang])
     common(t, lang)
     t["PI_mac"], t["PI_win"] = PLAT_ICONS["mac"], PLAT_ICONS["win"]
+    top = latest(lang)
+    t["LATEST"], t["NOTES_HTML"] = top["v"], notes_html(top["items"])
     nav = BODY[BODY.index('<a class="skip"'):BODY.index('</header>') + len('</header>')]
     foot = BODY[BODY.index('<footer class="foot">'):BODY.index('</footer>') + len('</footer>')]
-    body = ('<body class="page-dl">\n' + HEAD_OPEN + "\n" + nav.replace('<a class="pill pill-sm" href="[[DL]]">', '<a class="pill pill-sm" href="#platforms">')
+    body = ('<body class="page-dl">\n[[BOOT]]\n' + nav.replace('<a class="pill pill-sm" href="[[DL]]">', '<a class="pill pill-sm" href="#platforms">')
             + "\n\n" + DL_MAIN + "\n" + foot + '\n\n<script src="[[root]]download.js" defer></script>\n</body>\n</html>\n')
-    path = os.path.join(ROOT, t["out"])
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
-        f.write(dl_head(t) + fill(body, t))
-    print("yazıldı:", t["out"])
+    write_page(t["out"], dl_head(t, ld=page_ld(t, lang)) + fill(body, t))
+
+
+def vlist(t, lang):
+    """Betiksiz liste: bu depoda etiketi olan sürümler, sayfanın dilindeki notlarıyla. versions.js açılınca
+    GitHub'daki listeyle (indirmeler, tarihler) değiştirir."""
+    by_v = {x["v"]: x for x in NOTES[lang]}
+    cards = []
+    for n, v in enumerate(x for x in RELEASED if x in by_v):
+        tag = f'<span class="v-tag">{t["v_latest"]}</span>' if n == 0 else ""
+        cards.append(
+            f'<article class="ver{" ver-latest" if n == 0 else ""}" id="v{v}"><header class="v-head"><h2>{v}</h2>{tag}</header>'
+            f'<div class="v-dls"><a class="v-gh" href="{REL}/tag/v{v}">{t["v_page"]} ↗</a></div>'
+            f'<details class="v-notes"{" open" if n == 0 else ""}><summary>{t["v_notes"]}</summary>'
+            f'<div class="notes">{notes_html(by_v[v]["items"])}</div></details></article>')
+    return "\n".join(cards) or f'<p class="muted vl-load">{t["v_load"]}</p>'
 
 
 def render_versions(lang):
     t = dict(VER_TEXT[lang])
     common(t, lang)
+    t["VLIST"] = vlist(t, lang)
     nav = BODY[BODY.index('<a class="skip"'):BODY.index('</header>') + len('</header>')]
     foot = BODY[BODY.index('<footer class="foot">'):BODY.index('</footer>') + len('</footer>')]
-    body = ('<body class="page-dl">\n' + HEAD_OPEN + "\n" + nav + "\n\n" + VER_MAIN + "\n" + foot
+    body = ('<body class="page-dl">\n[[BOOT]]\n' + nav + "\n\n" + VER_MAIN + "\n" + foot
             + '\n\n<script src="[[root]]versions.js" defer></script>\n</body>\n</html>\n')
-    path = os.path.join(ROOT, t["out"])
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    base = "https://sar0o.github.io/soundify-releases/"
-    with open(path, "w") as f:
-        f.write(dl_head(t, base + "download/versions/", base + "tr/indir/surumler/") + fill(body, t))
-    print("yazıldı:", t["out"])
+    write_page(t["out"], dl_head(t, BASE + "download/versions/", BASE + "tr/indir/surumler/", ld=page_ld(t, lang, versions=True)) + fill(body, t))
 
 
 def render(lang):
@@ -607,19 +824,90 @@ def render(lang):
             .replace("[[WIN_LIB]]", win("win-lib", "gece-library", "w2_alt"))
             .replace("[[WIN_FINAL]]", win("win-final", "gece-now", "w3_alt"))
             .replace("[[FEATS]]", feats())
+            .replace("[[FAQ]]", faq_html(lang))
+            .replace("[[TH_IMGS]]", th_imgs())
             .replace("[[SHOT_LYRICS]]", shot("gece-lyrics", "s1_alt"))
             .replace("[[SHOT_STATS]]", shot("gece-stats", "s2_alt"))
             .replace("[[MEM_LINE]]", line).replace("[[MEM_AREA]]", area))
     body = fill(body, t)
-    head = open(os.path.join(ROOT, f"tools/site/head-{lang}.html")).read().replace("{ROOT}", t["root"])
-    path = os.path.join(ROOT, t["out"])
+    head = open(os.path.join(ROOT, f"tools/site/head-{lang}.html")).read().replace("{ROOT}", t["root"]).replace("{BASE}", BASE)
+    # head-<dil>.html'deki uygulama kaydı zenginleştirilir; site, yayıncı ve SSS eklenir.
+    import json
+    m = re.search(r'<script type="application/ld\+json">\s*(.*?)\s*</script>\n', head, re.S)
+    app = app_ld(lang, json.loads(m.group(1))["@graph"][0])
+    site = {"@type": "WebSite", "@id": BASE + "#site", "url": BASE, "name": "Soundify", "inLanguage": ["en", "tr"], "publisher": AUTHOR}
+    faq = {"@type": "FAQPage", "inLanguage": lang, "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": unent(a)}} for q, a in FAQ[lang]]}
+    head = head[:m.start()] + ld_script([app, site, faq]) + head[m.end():]
+    write_page(t["out"], head + body)
+
+
+CHANGED = {}
+
+
+def write_page(rel, html):
+    """Sayfayı yazar; içerik değiştiyse site haritasındaki tarihi bugüne çeker."""
+    path = os.path.join(ROOT, rel)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    old = open(path, encoding="utf-8").read() if os.path.exists(path) else None
+    CHANGED[rel] = old != html
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("yazıldı:", rel)
+
+
+# (yol, EN adresi, TR adresi): her sayfa çifti site haritasında birbirine hreflang ile bağlanır.
+PAGES = [("", "tr/"), ("download/", "tr/indir/"), ("download/versions/", "tr/indir/surumler/")]
+OUT = {"": "docs/index.html", "tr/": "docs/tr/index.html", "download/": "docs/download/index.html",
+       "tr/indir/": "docs/tr/indir/index.html", "download/versions/": "docs/download/versions/index.html",
+       "tr/indir/surumler/": "docs/tr/indir/surumler/index.html"}
+
+
+def write_sitemap():
+    import datetime
+    path = os.path.join(ROOT, "docs/sitemap.xml")
+    old = open(path).read() if os.path.exists(path) else ""
+    today = datetime.date.today().isoformat()
+    rows = []
+    for en, tr in PAGES:
+        for u in (en, tr):
+            m = re.search(r"<loc>" + re.escape(BASE + u) + r"</loc>\s*<lastmod>([\d-]+)</lastmod>", old)
+            mod = m.group(1) if m and not CHANGED.get(OUT[u], True) else today
+            rows.append(f"""  <url>
+    <loc>{BASE + u}</loc>
+    <lastmod>{mod}</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="{BASE + en}"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="{BASE + tr}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="{BASE + en}"/>
+  </url>""")
     with open(path, "w") as f:
-        f.write(head + body)
-    print("yazıldı:", t["out"])
+        f.write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n'
+                '        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "\n".join(rows) + "\n</urlset>\n")
+    with open(os.path.join(ROOT, "docs/robots.txt"), "w") as f:
+        f.write(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n")
+    print("yazıldı: docs/sitemap.xml, docs/robots.txt")
+
+
+def write_manifest():
+    import json
+    m = {"name": "Soundify", "short_name": "Soundify", "description": "Spotify and SoundCloud in one desktop app.",
+         "start_url": "./", "scope": "./", "display": "browser", "background_color": "#0b0c0a", "theme_color": "#0b0c0a",
+         "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+                   {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+    with open(os.path.join(ROOT, "docs/site.webmanifest"), "w") as f:
+        json.dump(m, f, indent=1)
+        f.write("\n")
 
 
 if __name__ == "__main__":
+    make_webp()
+    RELEASED[:] = released()
+    for lang in TEXT:
+        NOTES[lang] = load_notes(lang)
+        write_notes(lang, NOTES[lang])
     for lang in TEXT:
         render(lang)
         render_dl(lang)
         render_versions(lang)
+    write_sitemap()
+    write_manifest()
