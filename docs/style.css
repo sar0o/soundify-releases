@@ -555,14 +555,14 @@ ul { padding: 0; list-style: none; }
 .dl-plats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; max-width: 1040px; margin: 0 auto; scroll-margin-top: 110px; }
 .plat { position: relative; display: flex; flex-direction: column; padding: 28px; border-radius: 22px; background: linear-gradient(180deg, #11140f, #0d0f0b); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07); transition: box-shadow .3s; }
 .plat.is-you { box-shadow: inset 0 0 0 1px rgba(var(--acc-rgb), .45), 0 0 60px rgba(var(--acc-rgb), .08); }
-.plat-head { display: flex; align-items: center; gap: 14px; }
+.plat-head { display: flex; align-items: center; gap: 14px; padding-bottom: 22px; }
 .plat-ic { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 13px; background: rgba(var(--acc-rgb), .12); }
 .plat-ic svg { width: 24px; fill: none; stroke: var(--lime-hi); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .plat-head h2 { font: 600 22px/1.1 var(--sans); color: #fff; letter-spacing: -.01em; }
 .plat-head p { margin-top: 4px; font-size: 14px; color: #8e918b; }
 .you { display: none; margin-left: auto; align-self: flex-start; padding: 5px 10px; border-radius: 999px; background: rgba(var(--acc-rgb), .14); color: var(--lime-hi); font-size: 12px; font-weight: 600; white-space: nowrap; }
 .is-you .you { display: inline-block; }
-.plat-rec { margin-top: 22px; padding: 16px; border-radius: 16px; background: #151913; }
+.plat-rec { padding: 16px; border-radius: 16px; background: #151913; }
 .tag { display: inline-block; padding: 3px 9px; border-radius: 999px; background: var(--lime); color: #10140b; font-size: 11px; font-weight: 600; letter-spacing: .02em; }
 .plat-rec p { margin: 10px 0 12px; font-size: 14px; line-height: 1.45; color: #c9ccc4; }
 .plat-rec .brew { background: #0c0e0b; }
@@ -572,11 +572,13 @@ ul { padding: 0; list-style: none; }
 .plat-btn small { font-size: 13px; font-weight: 500; color: #8e918b; font-variant-numeric: tabular-nums; }
 .plat-btn::after { content: "↓"; margin-left: auto; color: var(--lime-hi); }
 .plat-btn small:empty { display: none; }
-.plat-btn-main { margin-top: 22px; background: var(--lime); color: #10140b; box-shadow: none; }
+.plat-btn-main { margin-top: auto; background: var(--lime); color: #10140b; box-shadow: none; }
 .plat-btn-main small { color: #2c3d17; }
 .plat-btn-main::after { color: #10140b; }
 .plat-btn-main:hover { background: var(--lime-hi); box-shadow: 0 0 30px rgba(var(--acc-rgb), .35); }
-.steps { counter-reset: s; list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+/* Adımlar iki kartın da dibine yaslanır: macOS kartında Homebrew kutusu fazladan yer kapladığı için
+   yukarıdan hizalamak işe yaramıyor, `margin-top: auto` ile 1-2-3 aynı hizaya oturuyor. */
+.steps { counter-reset: s; list-style: none; margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .07); display: grid; gap: 12px; }
 .steps li { counter-increment: s; position: relative; padding-left: 34px; font-size: 14px; line-height: 1.5; color: #b4b7b0; }
 .steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #1d2119; color: var(--lime-hi); font-size: 12px; font-weight: 600; }
 .steps b { color: #eceee8; font-weight: 600; }

@@ -182,7 +182,7 @@ LOGO = ('<svg class="mark" viewBox="96 118 318 276" aria-hidden="true">'
 
 ICONS = {
     "t1": '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
-    "t2": '<svg viewBox="0 0 24 24"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg>',
+    "t2": '<svg viewBox="0.5 0.5 24 24"><path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/></svg>',
     "t3": '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3.5"/><path d="M7.5 9.5h9M7.5 14.5h5.5"/></svg>',
     "t4": '<svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="15" r="2"/></svg>',
     "t5": '<svg viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.8-.9 1.4-2-.5-1.3.3-2.5 1.7-2.5H17a3.5 3.5 0 0 0 3.5-3.5c0-5-3.8-9-8.5-9Z"/><circle cx="7.8" cy="11.2" r="1.1"/><circle cx="10.6" cy="7.4" r="1.1"/><circle cx="15.2" cy="8" r="1.1"/></svg>',
@@ -209,11 +209,17 @@ NOTE_ICONS = {
     "ses": FEAT_ICONS[1],
     "telefon": FEAT_ICONS[0],
     "guncelle": FEAT_ICONS[8],
-    "kilit": '<svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
+    "kilit": '<svg viewBox="0 0.5 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg>',
     "hiz": '<svg viewBox="0 0 24 24"><path d="M13.5 3 5.5 13.5h6l-1 7.5 8-10.5h-6z"/></svg>',
-    "sihir": '<svg viewBox="0 0 24 24"><path d="M12 3.5l1.6 4.9 4.9 1.6-4.9 1.6L12 16.5l-1.6-4.9L5.5 10l4.9-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
+    "sihir": '<svg viewBox="1.25 0 24 24"><path d="M12 3.5l1.6 4.9 4.9 1.6-4.9 1.6L12 16.5l-1.6-4.9L5.5 10l4.9-1.6z"/><path d="M18.5 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg>',
     "guvenlik": '<svg viewBox="0 0 24 24"><path d="M12 3.5l7 2.8v5.2c0 4.3-2.9 7.6-7 9-4.1-1.4-7-4.7-7-9V6.3z"/><path d="M9 12l2 2 4-4"/></svg>',
-    "duzelt": '<svg viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9l-8.8 8.8a2.1 2.1 0 0 1-3-3l8.8-8.8a4 4 0 0 0-1.9-1.9z"/></svg>',
+    "duzelt": '<svg viewBox="1.2 0.65 24 24"><path d="M14.5 5.5a4 4 0 0 0 4.9 4.9l-8.8 8.8a2.1 2.1 0 0 1-3-3l8.8-8.8a4 4 0 0 0-1.9-1.9z"/></svg>',
+    "baslangic": '<svg viewBox="0 0 24 24"><path d="M12 3.5v7.6"/><path d="M7.3 7.1a7.5 7.5 0 1 0 9.4 0"/></svg>',
+    "devam": '<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M10.4 9.3l4.6 2.7-4.6 2.7z"/></svg>',
+    "sayfa": '<svg viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 14h8"/></svg>',
+    "uyku": '<svg viewBox="0 0 24 24"><path d="M4 9.5h12v5.5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 11h1.6a2.6 2.6 0 0 1 0 5.2H16"/><path d="M7.4 4.4v2.3M11.4 4.1v2.6"/></svg>',
+    "gorunum": ICONS["t5"],
+    "ayar": FEAT_ICONS[3],
 }
 NOTES_SRC = os.path.join(os.path.dirname(ROOT), "soundify", "assets", "yenilikler")
 
