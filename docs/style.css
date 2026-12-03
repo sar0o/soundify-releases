@@ -685,12 +685,13 @@ ul { padding: 0; list-style: none; }
   .foot-end { flex-wrap: wrap; justify-content: center; }
 }
 
-/* Palet değişimi: yeni palet tıklanan düğmeden ışık gibi yayılır. Sert bir daire kenarı yerine
-   geniş bir karışma bandı var: eski palet altta durur, yenisi üstünde yumuşakça belirir, iki renk
-   geçiş boyunca birbirine karışır. Maske ölçüsü/konumu JS'te animasyonlanır (başlıktaki betik). */
+/* Palet değişimi: iki palet birbirine erir — eski altta opak durur, yenisi üstünde belirir, yani
+   ara karelerde arada bir kenar değil degrade görünür. Yalnız opaklık animasyonlanır (JS başlıkta):
+   opaklık derleyici katmanında döndüğü için her kare yeniden boyama yok, geçiş takılmaz. Maske ya da
+   kırpma ile açmak bunu bozar: tam ekran maskeyi her karede yeniden çizmek kare düşürüyor. */
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-old(root) { opacity: 1; }
-::view-transition-new(root) { z-index: 2; mask-repeat: no-repeat; }
+::view-transition-new(root) { z-index: 2; }
 
 html[data-palette="soundify"] {
   --lime: #1fc6ff; --lime-hi: #9fe9ff; --lime-deep: #17245a;
