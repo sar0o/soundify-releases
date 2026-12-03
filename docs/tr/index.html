@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Michroma&display=swap">
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../style.css?v=2d2b6043">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Soundify","url":"https://sar0o.github.io/soundify-releases/tr/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Müzik oynatıcı","operatingSystem":"macOS 12+ (Apple Silicon), Windows 10, Windows 11","description":"Spotify ve SoundCloud'u tek kütüphanede, tek kuyrukta çalan; yerel kayıpsız dosyaları da aynı pencerede oynatan native masaüstü müzik uygulaması. Rust ve egui ile yazıldı, Electron yok.","image":"https://sar0o.github.io/soundify-releases/og.jpg","screenshot":["https://sar0o.github.io/soundify-releases/ekran/site/tr-gece-home.jpg","https://sar0o.github.io/soundify-releases/ekran/site/tr-gece-now.jpg","https://sar0o.github.io/soundify-releases/ekran/site/tr-chill-home.jpg","https://sar0o.github.io/soundify-releases/ekran/site/tr-gece-lyrics.jpg"],"softwareVersion":"0.5.5","downloadUrl":"https://sar0o.github.io/soundify-releases/tr/indir/","installUrl":"https://github.com/sar0o/soundify-releases/releases/latest","inLanguage":["tr","en"],"featureList":["Spotify ve SoundCloud tek kuyrukta","Spotify Connect cihazı","Kelime zamanlı sözler","Yerel FLAC, ALAC, WAV ve AIFF çalma","Cihaz başına ekolayzer","Dinleme istatistikleri","Temalar ve kendi tema dosyan","Eklentiler: Discord durumu, Last.fm, masaüstü söz penceresi, OBS kartı","Komut paleti ve değiştirilebilir kısayollar"],"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"@id":"https://sar0o.github.io/soundify-releases/#app","releaseNotes":"https://sar0o.github.io/soundify-releases/tr/indir/surumler/","author":{"@type":"Person","@id":"https://sar0o.github.io/soundify-releases/#author","name":"sar0o","url":"https://github.com/sar0o"},"softwareRequirements":"Spotify çalmak için Spotify Premium; SoundCloud için ücretsiz SoundCloud hesabı","isAccessibleForFree":true},{"@type":"WebSite","@id":"https://sar0o.github.io/soundify-releases/#site","url":"https://sar0o.github.io/soundify-releases/","name":"Soundify","inLanguage":["en","tr"],"publisher":{"@type":"Person","@id":"https://sar0o.github.io/soundify-releases/#author","name":"sar0o","url":"https://github.com/sar0o"}},{"@type":"FAQPage","inLanguage":"tr","mainEntity":[{"@type":"Question","name":"Spotify Premium gerekiyor mu?","acceptedAnswer":{"@type":"Answer","text":"Spotify için evet: çalmak için kendi Premium hesabın gerekir. SoundCloud ücretsiz hesapla çalışır, kendi dosyaların için hesap bile gerekmez; ikisinden yalnız birini de kullanabilirsin."}},{"@type":"Question","name":"Soundify ücretsiz mi?","acceptedAnswer":{"@type":"Answer","text":"Evet. Reklam yok, abonelik yok, bize hesap açmak yok."}},{"@type":"Question","name":"Kayıpsız ses çalıyor mu?","acceptedAnswer":{"@type":"Answer","text":"Kendi FLAC, ALAC, WAV ve AIFF dosyaların dokunulmadan çalar. Spotify akışları en fazla 320 kbps'tir; Spotify kayıpsız sesi yalnız kendi uygulamalarına veriyor."}},{"@type":"Question","name":"Linux, Intel Mac ya da telefon sürümü var mı?","acceptedAnswer":{"@type":"Answer","text":"Henüz yok. Soundify macOS 12 ve üstü Apple Silicon Mac'lerde ve 64 bit Windows 10 ile 11'de çalışır."}},{"@type":"Question","name":"İlk açılışta bilgisayarım neden uyarıyor?","acceptedAnswer":{"@type":"Answer","text":"Uygulama ücretli bir Apple ya da Microsoft sertifikasıyla imzalı değil. macOS'ta Sistem Ayarları → Gizlilik ve Güvenlik'i aç ve Yine de aç'a bas; Windows'ta Ek bilgi → Yine de çalıştır'ı seç. Homebrew ile kurarsan macOS'ta uyarı çıkmaz."}},{"@type":"Question","name":"Soundify şifremi görüyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Spotify girişi tarayıcında Spotify'ın kendi sayfasında olur; Soundify yalnız dönen anahtarı saklar. Geçmişin, istatistiklerin ve ayarların kendi bilgisayarında kalır."}},{"@type":"Question","name":"Spotify ya da SoundCloud'un uygulaması mı?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Soundify kişisel kullanım için bağımsız bir uygulama. Müzik akış olarak çalar; hiçbir zaman indirilmez ya da saklanmaz."}}]}]}
 </script>
@@ -121,7 +121,7 @@
     </div>
     <div class="s-text">
       <h2>Her şey senin bilgisayarında</h2>
-      <p>Dinleme geçmişin, istatistiklerin ve ayarların kendi diskinde duruyor. Sen açmadıkça hiçbir yere bir şey gönderilmiyor.</p>
+      <p>Geçmiş, istatistik ve ayarlar kendi diskinde. Sen açmadıkça hiçbir şey dışarı çıkmaz.</p>
     </div>
     <ul class="tiles">
       <li style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Dinleme geçmişi</span></li>
@@ -148,30 +148,31 @@
 </section>
 
 <section class="sec s-more" id="more">
-  <header class="sec-head rv"><span class="eyebrow">Özellikler</span><h2>Gerisi de var</h2><p>Bir hafta kullandıktan sonra fark ettiğin şeyler.</p></header>
-  <div class="show rv">
-    <div class="show-txt"><h3>Kelimesi kelimesine sözler</h3><p>Spotify, LRCLIB, NetEase ve Genius'tan zamanlı sözler şarkıyla birlikte akar. Bir satır geç kalıyorsa bir kez tempoya dokun, zamanlama kalıcı olarak düzelsin.</p></div>
-    <figure class="shot"><picture><source type="image/webp" srcset="../ekran/site/tr-gece-lyrics.webp"><img src="../ekran/site/tr-gece-lyrics.jpg" width="1600" height="933" alt="Soundify söz ekranı, o anki satır vurgulu" loading="lazy" decoding="async"></picture></figure>
+  <header class="sec-head rv"><span class="eyebrow">Özellikler</span><h2>Çalarken gör</h2><p></p></header>
+  <div class="vt rv" aria-label="Soundify'dan canlı kayıtlar">
+    <div class="vt-tabs" role="tablist"><button type="button" class="vt-tab" role="tab" aria-selected="true" data-v="0"><span>Coşku modu</span><i class="vt-bar"><i></i></i></button><button type="button" class="vt-tab" role="tab" aria-selected="false" data-v="1"><span>Sözler</span><i class="vt-bar"><i></i></i></button><button type="button" class="vt-tab" role="tab" aria-selected="false" data-v="2"><span>Zeminler</span><i class="vt-bar"><i></i></i></button><button type="button" class="vt-tab" role="tab" aria-selected="false" data-v="3"><span>Mini oynatıcı</span><i class="vt-bar"><i></i></i></button></div>
+    <div class="vt-stage"><div class="vt-item on" data-v="0" role="tabpanel"><video muted playsinline preload="none" width="1280" height="768" poster="../vitrin/sahne.jpg" aria-label="Soundify kaydı"><source src="../vitrin/sahne.mp4" type="video/mp4"></video></div><div class="vt-item" data-v="1" role="tabpanel"><video muted playsinline preload="none" width="1280" height="768" poster="../vitrin/sozler.jpg" aria-label="Soundify kaydı"><source src="../vitrin/sozler.mp4" type="video/mp4"></video></div><div class="vt-item" data-v="2" role="tabpanel"><video muted playsinline preload="none" width="1280" height="768" poster="../vitrin/zemin.jpg" aria-label="Soundify kaydı"><source src="../vitrin/zemin.mp4" type="video/mp4"></video></div><div class="vt-item vt-minis" data-v="3" role="tabpanel"><div class="vt-mini"><video muted playsinline preload="none" width="854" height="312" poster="../vitrin/mini.jpg" aria-label="Soundify kaydı"><source src="../vitrin/mini.mp4" type="video/mp4"></video></div><div class="vt-mini vt-hex"><video muted playsinline preload="none" width="880" height="600" poster="../vitrin/hextech.jpg" aria-label="Soundify kaydı"><source src="../vitrin/hextech.mp4" type="video/mp4"></video></div></div></div>
+    <div class="vt-caps" aria-live="polite"><p class="vt-cap on" data-v="0">Işık davula, basa ve vokale göre hareket eder.</p><p class="vt-cap" data-v="1">Kelime kelime, söylendikçe dolar.</p><p class="vt-cap" data-v="2">Akışkan, renk ağı ya da kapağın kendisi.</p><p class="vt-cap" data-v="3">Klasik ya da Hextech, hep üstte.</p></div>
   </div>
   <div class="show show-rev rv">
-    <div class="show-txt"><h3>Dinlediklerin, sayılarla</h3><p>Saatler, dinlemeler, seriler ve dinlediğin her günün takvimi. Spotify veri indirmeni içe aktar, istatistiklerin yıllar öncesine uzansın.</p></div>
+    <div class="show-txt"><h3>Dinlediklerin, sayılarla</h3><p>Saatler, seriler ve dinlediğin her günün takvimi. Spotify verini içe aktar, yıllar öncesine git.</p></div>
     <figure class="shot"><picture><source type="image/webp" srcset="../ekran/site/tr-gece-stats.webp"><img src="../ekran/site/tr-gece-stats.jpg" width="1600" height="933" alt="Soundify istatistikleri: toplam dinleme saati, dinleme sayısı ve dinleme takvimi" loading="lazy" decoding="async"></picture></figure>
   </div>
   <ul class="feats">
-    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M2.5 9a6 6 0 0 1 0 6M20.5 8a8 8 0 0 1 0 8"/></svg><h3>Spotify Connect</h3><p>Soundify bir cihaz olarak görünür. Telefonundaki Spotify çalmayı ona aktarabilir, oradan yönetebilir.</p></li>
-    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg><h3>Kayıpsız yerel dosyalar</h3><p>FLAC, ALAC, WAV ve AIFF dokunulmadan çalar; etiketleri ve kapaklarıyla.</p></li>
-    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9-10s5 10 9 10"/><path d="M3 7c4 0 5 10 9 10s5-10 9-10" opacity=".45"/></svg><h3>Geçiş ve parça girişleri</h3><p>Şarkılar birbirine yumuşakça geçer, servisler arasında bile. Uzun bir girişi bir kez işaretle, o parça hep oradan başlasın.</p></li>
-    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v3M20.5 12h-3"/></svg><h3>Kadran</h3><p>Kendi geçmişinden karışımlar: yılın bu zamanı dinlediklerin, bir yıl içinde keşfettiklerin, hiç bırakmadıkların.</p></li>
-    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="15" r="2"/></svg><h3>Ekolayzer ve uyku zamanlayıcısı</h3><p>Her ses çıkışı için ayrı ayar. Kulaklık, Bluetooth ya da AirPlay bağlanınca ses kendiliğinden oraya geçer.</p></li>
-    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>Yorumlar ve künye</h3><p>SoundCloud yorumları ve şarkının künyesi oynatıcıda, sözlerin hemen yanında.</p></li>
-    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><h3>Eklentiler</h3><p>Discord durumu, Last.fm scrobble, masaüstü söz penceresi ve OBS için saydam bir şimdi çalıyor kartı.</p></li>
-    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg><h3>Komut paleti</h3><p>Bir eylem, sayfa, liste ya da ayar yaz ve oraya git. Bütün kısayollar değiştirilebilir; bir de mini oynatıcı var.</p></li>
-    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8.5v4l2.5 1.5"/></svg><h3>Kendini günceller</h3><p>Yeni sürüm kendiliğinden kurulur; her indirme önce SHA-256 özetine ve Ed25519 imzasına karşı denetlenir.</p></li>
+    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M2.5 9a6 6 0 0 1 0 6M20.5 8a8 8 0 0 1 0 8"/></svg><h3>Spotify Connect</h3><p>Telefondaki Spotify çalmayı ona aktarır.</p></li>
+    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg><h3>Kayıpsız yerel dosyalar</h3><p>FLAC, ALAC, WAV ve AIFF. Klasörü pencereye bırak.</p></li>
+    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9-10s5 10 9 10"/><path d="M3 7c4 0 5 10 9 10s5-10 9-10" opacity=".45"/></svg><h3>Geçiş ve parça girişleri</h3><p>Servisler arasında bile yumuşak geçiş.</p></li>
+    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v3M20.5 12h-3"/></svg><h3>Kadran</h3><p>Kendi geçmişinden karışımlar.</p></li>
+    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="15" r="2"/></svg><h3>Ekolayzer ve uyku zamanlayıcısı</h3><p>Cihaza göre ayar, kulaklığını izler.</p></li>
+    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>Yorumlar ve künye</h3><p>SoundCloud yorumları ve künye, sözlerin yanında.</p></li>
+    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><h3>Eklentiler</h3><p>Discord, Last.fm, masaüstü sözler ve OBS kartı.</p></li>
+    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg><h3>Komut paleti</h3><p>Ne istersen yaz, oraya git.</p></li>
+    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8.5v4l2.5 1.5"/></svg><h3>Kendini günceller</h3><p>İmzalı, doğrulanmış güncellemeler arka planda.</p></li>
   </ul>
 </section>
 
 <section class="sec s-themes" id="themes">
-  <header class="sec-head rv"><span class="eyebrow">Temalar</span><h2>Senin zevkine göre</h2><p>Üç hazır tema, istediğin vurgu rengi ve kendin düzenleyebildiğin tema dosyaları.</p></header>
+  <header class="sec-head rv"><span class="eyebrow">Temalar</span><h2>Senin zevkine göre</h2><p></p></header>
   <div class="th rv">
     <div class="th-tabs" role="group" aria-label="Temalar">
       <button type="button" class="th-tab" data-th="0" aria-pressed="true"><i class="sw sw-0"></i>Gece</button>
@@ -183,7 +184,7 @@
       <picture><source type="image/webp" srcset="../ekran/site/tr-gunduz-now.webp"><img src="../ekran/site/tr-gunduz-now.jpg" width="1600" height="933" data-th="1" alt="Gündüz temasında Soundify oynatıcısı" loading="lazy" decoding="async"></picture>
       <picture><source type="image/webp" srcset="../ekran/site/tr-chill-now.webp"><img src="../ekran/site/tr-chill-now.jpg" width="1600" height="933" data-th="2" alt="Chill Vibes temasında Soundify oynatıcısı" loading="lazy" decoding="async"></picture>
     </div>
-    <ul class="th-notes"><li><b>Otomatik</b> Sistem koyuysa Gece, açıksa Gündüz.</li><li><b>Vurgu rengi</b> Temanın rengi, senin seçtiğin bir renk ya da çalan şarkının kapağı.</li><li><b>Kendi temaların</b> Bir temayı kopyala, dosyadaki renkleri değiştir; kaydettiğin anda Soundify uygular.</li><li><b>Chill Vibes sana göre</b> Vurgusunu (Soundify logosunun renkleri de var), siyah ya da renkli oynat düğmelerini, zemini, afişi ve köşelerin yuvarlaklığını seç.</li></ul>
+    <ul class="th-notes"><li><b>Otomatik</b> Sistemine uyar.</li><li><b>Vurgu</b> Bir renk seç ya da kapağı izle.</li><li><b>Tema dosyaları</b> Düzenle, kaydet, anında gör.</li><li><b>Chill Vibes</b> Vurgu, düğmeler, köşeler: senin seçimin.</li></ul>
   </div>
 </section>
 
@@ -220,6 +221,6 @@
   <p class="foot-note">Soundify'ın Spotify ya da SoundCloud ile bağı yoktur. Spotify çalmak için kendi Premium hesabın gerekir.</p>
 </footer>
 
-<script src="../motion.js" defer></script>
+<script src="../motion.js?v=8ec129b7" defer></script>
 </body>
 </html>

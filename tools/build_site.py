@@ -36,7 +36,7 @@ TEXT = {
         "d_c1": "Opens in about a second. There is no browser engine to boot.",
         "d_c2": "About 30–40 MB of memory on Windows while music plays.",
         "e_h": "Everything stays on your computer",
-        "e_p": "Your listening history, statistics and settings live on your own disk. Nothing is sent anywhere unless you turn it on.",
+        "e_p": "History, stats and settings live on your disk. Nothing leaves unless you turn it on.",
         "lg_saved": "saved locally", "lg_r1": "Listening history", "lg_u1": "plays", "lg_r2": "Lyrics", "lg_u2": "songs", "lg_r3": "Cover art", "lg_net": "Sent to the internet",
         "t1": "Listening history", "t2": "Statistics", "t3": "Lyrics", "t4": "Equalizer", "t5": "Themes",
         "g_h": "Two worlds of music",
@@ -44,34 +44,45 @@ TEXT = {
         "g_n1": "2", "g_l1": "services,<br>one queue",
         "g_n2": "1", "g_l2": "history for<br>both services",
         "th_k": "Themes", "th_h": "Make it look like yours",
-        "th_p": "Three built-in themes, an accent colour of your choice, and theme files you can edit yourself.",
+        "th_p": "",
         "th_1": "Night", "th_2": "Day", "th_3": "Chill Vibes",
         "th_a1": "Soundify player in the Night theme", "th_a2": "Soundify player in the Day theme", "th_a3": "Soundify player in the Chill Vibes theme",
-        "th_n1": "<b>Automatic</b> Night when your system is dark, Day when it is light.",
-        "th_n2": "<b>Accent colour</b> From the theme, a colour you pick, or the cover of the song that is playing.",
-        "th_n3": "<b>Your own themes</b> Copy a theme, change the colours in the file, and Soundify applies it as soon as you save.",
-        "th_n4": "<b>Chill Vibes, your way</b> Choose its accent (the Soundify logo colours too), black or colourful play buttons, the background, the banner and how round the corners are.",
-        "m_k": "Features", "m_h": "And everything else",
-        "m_p": "The parts you notice after a week of using it.",
+        "th_n1": "<b>Automatic</b> Follows your system.",
+        "th_n2": "<b>Accent</b> Pick a colour or follow the cover.",
+        "th_n3": "<b>Theme files</b> Edit, save, see it live.",
+        "th_n4": "<b>Chill Vibes</b> Accent, buttons and corners, your call.",
+        "m_k": "Features", "m_h": "See it play",
+        "m_p": "",
         "s1_h": "Word-synced lyrics", "s1_p": "Timed lyrics from Spotify, LRCLIB, NetEase and Genius follow the song as it plays. If a line is late, tap along once and the timing is fixed for good.",
         "s1_alt": "Soundify lyrics view with the current line highlighted",
-        "s2_h": "Your listening, counted", "s2_p": "Hours, plays, streaks and a calendar of every day you listened. Import your Spotify data download and your stats go back years.",
+        "s2_h": "Your listening, counted", "s2_p": "Hours, streaks and a calendar of every day. Import your Spotify data and go back years.",
         "s2_alt": "Soundify statistics: total listening hours, plays and a listening calendar",
-        "f1_h": "Spotify Connect", "f1_p": "Soundify shows up as a device. Spotify on your phone can hand playback to it and control it.",
-        "f2_h": "Lossless local files", "f2_p": "FLAC, ALAC, WAV and AIFF play untouched, with their tags and cover art.",
-        "f3_h": "Crossfade and track intros", "f3_p": "Songs blend into each other, even across services. Mark a long intro once and that track always starts after it.",
-        "f4_h": "Dial", "f4_p": "Mixes from your own history: what you played this time of year, what you found in a given year, what you never stopped playing.",
-        "f5_h": "Equalizer and sleep timer", "f5_p": "Presets per output device. Sound follows your headphones, Bluetooth and AirPlay speakers as they connect.",
-        "f6_h": "Comments and credits", "f6_p": "SoundCloud comments and the song's credits sit in the player, next to the lyrics.",
-        "f7_h": "Extensions", "f7_p": "Discord status, Last.fm scrobbling, a desktop lyrics window and a transparent now-playing card for OBS.",
-        "f8_h": "Command palette", "f8_p": "Type an action, page, list or setting and go there. Every shortcut can be changed, and there is a mini player.",
-        "f9_h": "Updates itself", "f9_p": "New versions install on their own, after each download is checked against its SHA-256 sum and Ed25519 signature.",
+        "f1_h": "Spotify Connect", "f1_p": "Spotify on your phone can play through it.",
+        "f2_h": "Lossless local files", "f2_p": "FLAC, ALAC, WAV and AIFF. Drop a folder on the window.",
+        "f3_h": "Crossfade and track intros", "f3_p": "Smooth blends, even across services.",
+        "f4_h": "Dial", "f4_p": "Mixes built from your own history.",
+        "f5_h": "Equalizer and sleep timer", "f5_p": "Presets per device. Follows your headphones.",
+        "f6_h": "Comments and credits", "f6_p": "SoundCloud comments and credits, next to the lyrics.",
+        "f7_h": "Extensions", "f7_p": "Discord, Last.fm, desktop lyrics and an OBS card.",
+        "f8_h": "Command palette", "f8_p": "Type anything, go there.",
+        "f9_h": "Updates itself", "f9_p": "Signed, verified updates in the background.",
         "q_k": "FAQ", "q_h": "Questions, answered",
         "f_h": "Looking for one player<br>for all your music?",
         "foot_brew": "Install with Homebrew",
         "foot_copy": "Copy", "foot_copied": "Copied",
         "foot_rel": "All releases",
         "foot_note": "Soundify is not affiliated with Spotify or SoundCloud. Spotify playback needs your own Premium account.",
+        "v1": "Hype mode",
+        "v1_p": "Light that moves with the drums, bass and vocals.",
+        "v2": "Lyrics",
+        "v2_p": "Word by word, filling in as they are sung.",
+        "v3": "Backdrops",
+        "v3_p": "Fluid, colour mesh or the cover itself.",
+        "v4": "Mini player",
+        "v4_p": "Classic or Hextech, always on top.",
+        "v_aria": "Live recordings of Soundify",
+        "v_play": "Play",
+        "v_alt": "Recording of Soundify",
     },
     "tr": {
         "out": "docs/tr/index.html", "root": "../", "home": "./", "dlpage": "indir/", "other": "../", "other_label": "EN", "other_name": "English",
@@ -94,7 +105,7 @@ TEXT = {
         "d_c1": "Yaklaşık bir saniyede açılıyor; açılacak bir tarayıcı motoru yok.",
         "d_c2": "Windows'ta müzik çalarken 30–40 MB bellek.",
         "e_h": "Her şey senin bilgisayarında",
-        "e_p": "Dinleme geçmişin, istatistiklerin ve ayarların kendi diskinde duruyor. Sen açmadıkça hiçbir yere bir şey gönderilmiyor.",
+        "e_p": "Geçmiş, istatistik ve ayarlar kendi diskinde. Sen açmadıkça hiçbir şey dışarı çıkmaz.",
         "lg_saved": "yerelde kaydedildi", "lg_r1": "Dinleme geçmişi", "lg_u1": "dinleme", "lg_r2": "Sözler", "lg_u2": "şarkı", "lg_r3": "Kapaklar", "lg_net": "İnternete giden",
         "t1": "Dinleme geçmişi", "t2": "İstatistikler", "t3": "Sözler", "t4": "Ekolayzer", "t5": "Temalar",
         "g_h": "İki müzik dünyası",
@@ -102,34 +113,45 @@ TEXT = {
         "g_n1": "2", "g_l1": "servis,<br>tek kuyruk",
         "g_n2": "1", "g_l2": "geçmiş,<br>iki servis",
         "th_k": "Temalar", "th_h": "Senin zevkine göre",
-        "th_p": "Üç hazır tema, istediğin vurgu rengi ve kendin düzenleyebildiğin tema dosyaları.",
+        "th_p": "",
         "th_1": "Gece", "th_2": "Gündüz", "th_3": "Chill Vibes",
         "th_a1": "Gece temasında Soundify oynatıcısı", "th_a2": "Gündüz temasında Soundify oynatıcısı", "th_a3": "Chill Vibes temasında Soundify oynatıcısı",
-        "th_n1": "<b>Otomatik</b> Sistem koyuysa Gece, açıksa Gündüz.",
-        "th_n2": "<b>Vurgu rengi</b> Temanın rengi, senin seçtiğin bir renk ya da çalan şarkının kapağı.",
-        "th_n3": "<b>Kendi temaların</b> Bir temayı kopyala, dosyadaki renkleri değiştir; kaydettiğin anda Soundify uygular.",
-        "th_n4": "<b>Chill Vibes sana göre</b> Vurgusunu (Soundify logosunun renkleri de var), siyah ya da renkli oynat düğmelerini, zemini, afişi ve köşelerin yuvarlaklığını seç.",
-        "m_k": "Özellikler", "m_h": "Gerisi de var",
-        "m_p": "Bir hafta kullandıktan sonra fark ettiğin şeyler.",
+        "th_n1": "<b>Otomatik</b> Sistemine uyar.",
+        "th_n2": "<b>Vurgu</b> Bir renk seç ya da kapağı izle.",
+        "th_n3": "<b>Tema dosyaları</b> Düzenle, kaydet, anında gör.",
+        "th_n4": "<b>Chill Vibes</b> Vurgu, düğmeler, köşeler: senin seçimin.",
+        "m_k": "Özellikler", "m_h": "Çalarken gör",
+        "m_p": "",
         "s1_h": "Kelimesi kelimesine sözler", "s1_p": "Spotify, LRCLIB, NetEase ve Genius'tan zamanlı sözler şarkıyla birlikte akar. Bir satır geç kalıyorsa bir kez tempoya dokun, zamanlama kalıcı olarak düzelsin.",
         "s1_alt": "Soundify söz ekranı, o anki satır vurgulu",
-        "s2_h": "Dinlediklerin, sayılarla", "s2_p": "Saatler, dinlemeler, seriler ve dinlediğin her günün takvimi. Spotify veri indirmeni içe aktar, istatistiklerin yıllar öncesine uzansın.",
+        "s2_h": "Dinlediklerin, sayılarla", "s2_p": "Saatler, seriler ve dinlediğin her günün takvimi. Spotify verini içe aktar, yıllar öncesine git.",
         "s2_alt": "Soundify istatistikleri: toplam dinleme saati, dinleme sayısı ve dinleme takvimi",
-        "f1_h": "Spotify Connect", "f1_p": "Soundify bir cihaz olarak görünür. Telefonundaki Spotify çalmayı ona aktarabilir, oradan yönetebilir.",
-        "f2_h": "Kayıpsız yerel dosyalar", "f2_p": "FLAC, ALAC, WAV ve AIFF dokunulmadan çalar; etiketleri ve kapaklarıyla.",
-        "f3_h": "Geçiş ve parça girişleri", "f3_p": "Şarkılar birbirine yumuşakça geçer, servisler arasında bile. Uzun bir girişi bir kez işaretle, o parça hep oradan başlasın.",
-        "f4_h": "Kadran", "f4_p": "Kendi geçmişinden karışımlar: yılın bu zamanı dinlediklerin, bir yıl içinde keşfettiklerin, hiç bırakmadıkların.",
-        "f5_h": "Ekolayzer ve uyku zamanlayıcısı", "f5_p": "Her ses çıkışı için ayrı ayar. Kulaklık, Bluetooth ya da AirPlay bağlanınca ses kendiliğinden oraya geçer.",
-        "f6_h": "Yorumlar ve künye", "f6_p": "SoundCloud yorumları ve şarkının künyesi oynatıcıda, sözlerin hemen yanında.",
-        "f7_h": "Eklentiler", "f7_p": "Discord durumu, Last.fm scrobble, masaüstü söz penceresi ve OBS için saydam bir şimdi çalıyor kartı.",
-        "f8_h": "Komut paleti", "f8_p": "Bir eylem, sayfa, liste ya da ayar yaz ve oraya git. Bütün kısayollar değiştirilebilir; bir de mini oynatıcı var.",
-        "f9_h": "Kendini günceller", "f9_p": "Yeni sürüm kendiliğinden kurulur; her indirme önce SHA-256 özetine ve Ed25519 imzasına karşı denetlenir.",
+        "f1_h": "Spotify Connect", "f1_p": "Telefondaki Spotify çalmayı ona aktarır.",
+        "f2_h": "Kayıpsız yerel dosyalar", "f2_p": "FLAC, ALAC, WAV ve AIFF. Klasörü pencereye bırak.",
+        "f3_h": "Geçiş ve parça girişleri", "f3_p": "Servisler arasında bile yumuşak geçiş.",
+        "f4_h": "Kadran", "f4_p": "Kendi geçmişinden karışımlar.",
+        "f5_h": "Ekolayzer ve uyku zamanlayıcısı", "f5_p": "Cihaza göre ayar, kulaklığını izler.",
+        "f6_h": "Yorumlar ve künye", "f6_p": "SoundCloud yorumları ve künye, sözlerin yanında.",
+        "f7_h": "Eklentiler", "f7_p": "Discord, Last.fm, masaüstü sözler ve OBS kartı.",
+        "f8_h": "Komut paleti", "f8_p": "Ne istersen yaz, oraya git.",
+        "f9_h": "Kendini günceller", "f9_p": "İmzalı, doğrulanmış güncellemeler arka planda.",
         "q_k": "SSS", "q_h": "Sık sorulanlar",
         "f_h": "Bütün müziğin için<br>tek oynatıcı mı arıyorsun?",
         "foot_brew": "Homebrew ile kur",
         "foot_copy": "Kopyala", "foot_copied": "Kopyalandı",
         "foot_rel": "Bütün sürümler",
         "foot_note": "Soundify'ın Spotify ya da SoundCloud ile bağı yoktur. Spotify çalmak için kendi Premium hesabın gerekir.",
+        "v1": "Coşku modu",
+        "v1_p": "Işık davula, basa ve vokale göre hareket eder.",
+        "v2": "Sözler",
+        "v2_p": "Kelime kelime, söylendikçe dolar.",
+        "v3": "Zeminler",
+        "v3_p": "Akışkan, renk ağı ya da kapağın kendisi.",
+        "v4": "Mini oynatıcı",
+        "v4_p": "Klasik ya da Hextech, hep üstte.",
+        "v_aria": "Soundify'dan canlı kayıtlar",
+        "v_play": "Oynat",
+        "v_alt": "Soundify kaydı",
     },
 }
 
@@ -372,6 +394,27 @@ def th_imgs():
     return "\n      ".join(rows)
 
 
+VIDS = [("sahne", 1280, 768), ("sozler", 1280, 768), ("zemin", 1280, 768)]
+
+
+def vitrin():
+    """Canlı kayıtlar: sekmeler, tek sahne; görünürken oynar, bitince sıradakine geçer."""
+    tabs = "".join(
+        f'<button type="button" class="vt-tab" role="tab" aria-selected="{str(i == 0).lower()}" data-v="{i}"><span>[[v{i + 1}]]</span><i class="vt-bar"><i></i></i></button>'
+        for i in range(4))
+    vid = lambda name, w, h: (f'<video muted playsinline preload="none" width="{w}" height="{h}" poster="[[root]]vitrin/{name}.jpg" '
+                              f'aria-label="[[v_alt]]"><source src="[[root]]vitrin/{name}.mp4" type="video/mp4"></video>')
+    items = [f'<div class="vt-item{" on" if i == 0 else ""}" data-v="{i}" role="tabpanel">{vid(n, w, h)}</div>' for i, (n, w, h) in enumerate(VIDS)]
+    items.append('<div class="vt-item vt-minis" data-v="3" role="tabpanel">'
+                 f'<div class="vt-mini">{vid("mini", 854, 312)}</div><div class="vt-mini vt-hex">{vid("hextech", 880, 600)}</div></div>')
+    caps = "".join(f'<p class="vt-cap{" on" if i == 0 else ""}" data-v="{i}">[[v{i + 1}_p]]</p>' for i in range(4))
+    return ('  <div class="vt rv" aria-label="[[v_aria]]">\n'
+            f'    <div class="vt-tabs" role="tablist">{tabs}</div>\n'
+            f'    <div class="vt-stage">{"".join(items)}</div>\n'
+            f'    <div class="vt-caps" aria-live="polite">{caps}</div>\n'
+            '  </div>')
+
+
 def shot(img, alt):
     attrs = 'alt="[[' + alt + ']]" loading="lazy" decoding="async"'
     return '<figure class="shot">' + pic(img, attrs) + "</figure>"
@@ -489,10 +532,7 @@ BODY = """<body>
 
 <section class="sec s-more" id="more">
   <header class="sec-head rv"><span class="eyebrow">[[m_k]]</span><h2>[[m_h]]</h2><p>[[m_p]]</p></header>
-  <div class="show rv">
-    <div class="show-txt"><h3>[[s1_h]]</h3><p>[[s1_p]]</p></div>
-    [[SHOT_LYRICS]]
-  </div>
+[[VITRIN]]
   <div class="show show-rev rv">
     <div class="show-txt"><h3>[[s2_h]]</h3><p>[[s2_p]]</p></div>
     [[SHOT_STATS]]
@@ -840,7 +880,7 @@ def render(lang):
             .replace("[[FEATS]]", feats())
             .replace("[[FAQ]]", faq_html(lang))
             .replace("[[TH_IMGS]]", th_imgs())
-            .replace("[[SHOT_LYRICS]]", shot("gece-lyrics", "s1_alt"))
+            .replace("[[VITRIN]]", vitrin())
             .replace("[[SHOT_STATS]]", shot("gece-stats", "s2_alt"))
             .replace("[[MEM_LINE]]", line).replace("[[MEM_AREA]]", area))
     body = fill(body, t)
@@ -859,8 +899,17 @@ def render(lang):
 CHANGED = {}
 
 
+def asset_tag(name):
+    """Dosyanın içerik özeti: değişince adres de değişir, tarayıcı eski kopyayı kullanmaz."""
+    import hashlib
+    with open(os.path.join(ROOT, "docs", name), "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()[:8]
+
+
 def write_page(rel, html):
     """Sayfayı yazar; içerik değiştiyse site haritasındaki tarihi bugüne çeker."""
+    for name in ("style.css", "motion.js", "download.js", "versions.js"):
+        html = html.replace(f'{name}"', f'{name}?v={asset_tag(name)}"')
     path = os.path.join(ROOT, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     old = open(path, encoding="utf-8").read() if os.path.exists(path) else None

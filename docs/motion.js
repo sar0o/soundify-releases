@@ -315,6 +315,52 @@
     }
   }
 
+  /* ---------- Canlı vitrin: görünürken oynar, kayıt bitince sıradaki sekmeye geçer ---------- */
+  var vt = document.querySelector('.vt');
+  if (vt) {
+    var vtabs = vt.querySelectorAll('.vt-tab'), vitems = vt.querySelectorAll('.vt-item'), vcaps = vt.querySelectorAll('.vt-cap');
+    var vcur = 0, vvis = false, vraf = 0;
+    var vids = function (n) { return vitems[n].querySelectorAll('video'); };
+    var lead = function (n) { var v = vids(n); return v[v.length > 1 ? 1 : 0]; };
+    var pause = function (n) { vids(n).forEach(function (v) { v.pause(); }); };
+    var play = function (n) {
+      if (reduce || !vvis) return;
+      vids(n).forEach(function (v) { if (v.preload === 'none') v.preload = 'auto'; v.currentTime = 0; var p = v.play(); if (p) p.catch(function () {}); });
+    };
+    var tick = function () {
+      var v = lead(vcur), bar = vtabs[vcur].querySelector('.vt-bar i');
+      if (v && v.duration) bar.style.setProperty('--p', Math.min(1, v.currentTime / v.duration));
+      vraf = vvis ? requestAnimationFrame(tick) : 0;
+    };
+    var vshow = function (n) {
+      if (n === vcur && vitems[n].classList.contains('on')) return play(n);
+      pause(vcur);
+      vtabs[vcur].querySelector('.vt-bar i').style.setProperty('--p', 0);
+      vcur = n;
+      vtabs.forEach(function (b, i) { b.setAttribute('aria-selected', i === n ? 'true' : 'false'); });
+      vitems.forEach(function (el, i) { el.classList.toggle('on', i === n); });
+      vcaps.forEach(function (el, i) { el.classList.toggle('on', i === n); });
+      play(n);
+    };
+    vtabs.forEach(function (b, i) { b.addEventListener('click', function () { vshow(i); }); });
+    vitems.forEach(function (el, i) {
+      var v = vids(i), last = v[v.length > 1 ? 1 : 0];
+      v.forEach(function (x) { if (x !== last) x.loop = true; });
+      last.addEventListener('ended', function () { if (i === vcur) vshow((i + 1) % vitems.length); });
+    });
+    if (reduce) {
+      // Azaltılmış hareket: kendiliğinden oynamaz; sahneye tıklayınca oynar.
+      vt.querySelector('.vt-stage').addEventListener('click', function () { vids(vcur).forEach(function (v) { v.preload = 'auto'; v.play(); }); });
+    } else if (window.IntersectionObserver) {
+      new IntersectionObserver(function (es) {
+        var was = vvis;
+        vvis = es[es.length - 1].isIntersecting;
+        if (vvis && !was) { play(vcur); if (!vraf) vraf = requestAnimationFrame(tick); }
+        if (!vvis) pause(vcur);
+      }, { threshold: .3 }).observe(vt.querySelector('.vt-stage'));
+    }
+  }
+
   /* ---------- Homebrew komutunu kopyala ---------- */
   document.querySelectorAll('.copy').forEach(function (b) {
     var label = b.textContent;

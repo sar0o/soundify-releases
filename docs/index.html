@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Michroma&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2d2b6043">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Soundify","url":"https://sar0o.github.io/soundify-releases/","applicationCategory":"MultimediaApplication","applicationSubCategory":"Music Player","operatingSystem":"macOS 12+ (Apple Silicon), Windows 10, Windows 11","description":"A native desktop music player that plays Spotify and SoundCloud from one library and one queue, alongside local lossless files. Written in Rust with egui, no Electron.","image":"https://sar0o.github.io/soundify-releases/og.jpg","screenshot":["https://sar0o.github.io/soundify-releases/ekran/site/en-gece-home.jpg","https://sar0o.github.io/soundify-releases/ekran/site/en-gece-now.jpg","https://sar0o.github.io/soundify-releases/ekran/site/en-chill-home.jpg","https://sar0o.github.io/soundify-releases/ekran/site/en-gece-lyrics.jpg"],"softwareVersion":"0.5.5","downloadUrl":"https://sar0o.github.io/soundify-releases/download/","installUrl":"https://github.com/sar0o/soundify-releases/releases/latest","inLanguage":["en","tr"],"featureList":["Spotify and SoundCloud in one queue","Spotify Connect device","Word-synced lyrics","Local FLAC, ALAC, WAV and AIFF playback","Equalizer with per-device presets","Listening statistics","Themes and custom theme files","Extensions: Discord status, Last.fm scrobbling, desktop lyrics window, OBS streamer card","Command palette and customisable shortcuts"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"@id":"https://sar0o.github.io/soundify-releases/#app","releaseNotes":"https://sar0o.github.io/soundify-releases/download/versions/","author":{"@type":"Person","@id":"https://sar0o.github.io/soundify-releases/#author","name":"sar0o","url":"https://github.com/sar0o"},"softwareRequirements":"Spotify Premium for Spotify playback; a free SoundCloud account for SoundCloud","isAccessibleForFree":true},{"@type":"WebSite","@id":"https://sar0o.github.io/soundify-releases/#site","url":"https://sar0o.github.io/soundify-releases/","name":"Soundify","inLanguage":["en","tr"],"publisher":{"@type":"Person","@id":"https://sar0o.github.io/soundify-releases/#author","name":"sar0o","url":"https://github.com/sar0o"}},{"@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"Do I need Spotify Premium?","acceptedAnswer":{"@type":"Answer","text":"For Spotify, yes: playback needs your own Premium account. SoundCloud works with a free account, your own files need no account at all, and you can use just one of the two."}},{"@type":"Question","name":"Is Soundify free?","acceptedAnswer":{"@type":"Answer","text":"Yes. There are no ads, no subscription and no account with us."}},{"@type":"Question","name":"Does it play lossless audio?","acceptedAnswer":{"@type":"Answer","text":"Your own FLAC, ALAC, WAV and AIFF files play untouched. Spotify streams top out at 320 kbps, because Spotify gives lossless only to its own apps."}},{"@type":"Question","name":"Is there a Linux, Intel Mac or phone version?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Soundify runs on Apple Silicon Macs with macOS 12 or later and on 64-bit Windows 10 and 11."}},{"@type":"Question","name":"Why does my computer warn me the first time?","acceptedAnswer":{"@type":"Answer","text":"The app is not signed with a paid Apple or Microsoft certificate. On macOS open System Settings → Privacy & Security and press Open Anyway; on Windows choose More info → Run anyway. Installing with Homebrew skips the warning on macOS."}},{"@type":"Question","name":"Does Soundify see my passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Spotify sign-in happens on Spotify's own page in your browser, and Soundify keeps only the key that comes back. Your history, statistics and settings stay on your computer."}},{"@type":"Question","name":"Is it made by Spotify or SoundCloud?","acceptedAnswer":{"@type":"Answer","text":"No. Soundify is an independent app for personal use. Music is streamed, never downloaded or stored."}}]}]}
 </script>
@@ -121,7 +121,7 @@
     </div>
     <div class="s-text">
       <h2>Everything stays on your computer</h2>
-      <p>Your listening history, statistics and settings live on your own disk. Nothing is sent anywhere unless you turn it on.</p>
+      <p>History, stats and settings live on your disk. Nothing leaves unless you turn it on.</p>
     </div>
     <ul class="tiles">
       <li style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Listening history</span></li>
@@ -148,30 +148,31 @@
 </section>
 
 <section class="sec s-more" id="more">
-  <header class="sec-head rv"><span class="eyebrow">Features</span><h2>And everything else</h2><p>The parts you notice after a week of using it.</p></header>
-  <div class="show rv">
-    <div class="show-txt"><h3>Word-synced lyrics</h3><p>Timed lyrics from Spotify, LRCLIB, NetEase and Genius follow the song as it plays. If a line is late, tap along once and the timing is fixed for good.</p></div>
-    <figure class="shot"><picture><source type="image/webp" srcset="ekran/site/en-gece-lyrics.webp"><img src="ekran/site/en-gece-lyrics.jpg" width="1600" height="933" alt="Soundify lyrics view with the current line highlighted" loading="lazy" decoding="async"></picture></figure>
+  <header class="sec-head rv"><span class="eyebrow">Features</span><h2>See it play</h2><p></p></header>
+  <div class="vt rv" aria-label="Live recordings of Soundify">
+    <div class="vt-tabs" role="tablist"><button type="button" class="vt-tab" role="tab" aria-selected="true" data-v="0"><span>Hype mode</span><i class="vt-bar"><i></i></i></button><button type="button" class="vt-tab" role="tab" aria-selected="false" data-v="1"><span>Lyrics</span><i class="vt-bar"><i></i></i></button><button type="button" class="vt-tab" role="tab" aria-selected="false" data-v="2"><span>Backdrops</span><i class="vt-bar"><i></i></i></button><button type="button" class="vt-tab" role="tab" aria-selected="false" data-v="3"><span>Mini player</span><i class="vt-bar"><i></i></i></button></div>
+    <div class="vt-stage"><div class="vt-item on" data-v="0" role="tabpanel"><video muted playsinline preload="none" width="1280" height="768" poster="vitrin/sahne.jpg" aria-label="Recording of Soundify"><source src="vitrin/sahne.mp4" type="video/mp4"></video></div><div class="vt-item" data-v="1" role="tabpanel"><video muted playsinline preload="none" width="1280" height="768" poster="vitrin/sozler.jpg" aria-label="Recording of Soundify"><source src="vitrin/sozler.mp4" type="video/mp4"></video></div><div class="vt-item" data-v="2" role="tabpanel"><video muted playsinline preload="none" width="1280" height="768" poster="vitrin/zemin.jpg" aria-label="Recording of Soundify"><source src="vitrin/zemin.mp4" type="video/mp4"></video></div><div class="vt-item vt-minis" data-v="3" role="tabpanel"><div class="vt-mini"><video muted playsinline preload="none" width="854" height="312" poster="vitrin/mini.jpg" aria-label="Recording of Soundify"><source src="vitrin/mini.mp4" type="video/mp4"></video></div><div class="vt-mini vt-hex"><video muted playsinline preload="none" width="880" height="600" poster="vitrin/hextech.jpg" aria-label="Recording of Soundify"><source src="vitrin/hextech.mp4" type="video/mp4"></video></div></div></div>
+    <div class="vt-caps" aria-live="polite"><p class="vt-cap on" data-v="0">Light that moves with the drums, bass and vocals.</p><p class="vt-cap" data-v="1">Word by word, filling in as they are sung.</p><p class="vt-cap" data-v="2">Fluid, colour mesh or the cover itself.</p><p class="vt-cap" data-v="3">Classic or Hextech, always on top.</p></div>
   </div>
   <div class="show show-rev rv">
-    <div class="show-txt"><h3>Your listening, counted</h3><p>Hours, plays, streaks and a calendar of every day you listened. Import your Spotify data download and your stats go back years.</p></div>
+    <div class="show-txt"><h3>Your listening, counted</h3><p>Hours, streaks and a calendar of every day. Import your Spotify data and go back years.</p></div>
     <figure class="shot"><picture><source type="image/webp" srcset="ekran/site/en-gece-stats.webp"><img src="ekran/site/en-gece-stats.jpg" width="1600" height="933" alt="Soundify statistics: total listening hours, plays and a listening calendar" loading="lazy" decoding="async"></picture></figure>
   </div>
   <ul class="feats">
-    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M2.5 9a6 6 0 0 1 0 6M20.5 8a8 8 0 0 1 0 8"/></svg><h3>Spotify Connect</h3><p>Soundify shows up as a device. Spotify on your phone can hand playback to it and control it.</p></li>
-    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg><h3>Lossless local files</h3><p>FLAC, ALAC, WAV and AIFF play untouched, with their tags and cover art.</p></li>
-    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9-10s5 10 9 10"/><path d="M3 7c4 0 5 10 9 10s5-10 9-10" opacity=".45"/></svg><h3>Crossfade and track intros</h3><p>Songs blend into each other, even across services. Mark a long intro once and that track always starts after it.</p></li>
-    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v3M20.5 12h-3"/></svg><h3>Dial</h3><p>Mixes from your own history: what you played this time of year, what you found in a given year, what you never stopped playing.</p></li>
-    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="15" r="2"/></svg><h3>Equalizer and sleep timer</h3><p>Presets per output device. Sound follows your headphones, Bluetooth and AirPlay speakers as they connect.</p></li>
-    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>Comments and credits</h3><p>SoundCloud comments and the song's credits sit in the player, next to the lyrics.</p></li>
-    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><h3>Extensions</h3><p>Discord status, Last.fm scrobbling, a desktop lyrics window and a transparent now-playing card for OBS.</p></li>
-    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg><h3>Command palette</h3><p>Type an action, page, list or setting and go there. Every shortcut can be changed, and there is a mini player.</p></li>
-    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8.5v4l2.5 1.5"/></svg><h3>Updates itself</h3><p>New versions install on their own, after each download is checked against its SHA-256 sum and Ed25519 signature.</p></li>
+    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/><path d="M2.5 9a6 6 0 0 1 0 6M20.5 8a8 8 0 0 1 0 8"/></svg><h3>Spotify Connect</h3><p>Spotify on your phone can play through it.</p></li>
+    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M3 12h2l2-6 3 12 3-9 2 5 2-2h4"/></svg><h3>Lossless local files</h3><p>FLAC, ALAC, WAV and AIFF. Drop a folder on the window.</p></li>
+    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M3 17c4 0 5-10 9-10s5 10 9 10"/><path d="M3 7c4 0 5 10 9 10s5-10 9-10" opacity=".45"/></svg><h3>Crossfade and track intros</h3><p>Smooth blends, even across services.</p></li>
+    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 3.5v3M20.5 12h-3"/></svg><h3>Dial</h3><p>Mixes built from your own history.</p></li>
+    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2"/><circle cx="12" cy="8" r="2"/><circle cx="18" cy="15" r="2"/></svg><h3>Equalizer and sleep timer</h3><p>Presets per device. Follows your headphones.</p></li>
+    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M4 5.5h16v10H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg><h3>Comments and credits</h3><p>SoundCloud comments and credits, next to the lyrics.</p></li>
+    <li class="rv" style="--k:0"><svg viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></svg><h3>Extensions</h3><p>Discord, Last.fm, desktop lyrics and an OBS card.</p></li>
+    <li class="rv" style="--k:1"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="3"/><path d="M7 10l3 2.5L7 15M12 15h5"/></svg><h3>Command palette</h3><p>Type anything, go there.</p></li>
+    <li class="rv" style="--k:2"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/><path d="M12 8.5v4l2.5 1.5"/></svg><h3>Updates itself</h3><p>Signed, verified updates in the background.</p></li>
   </ul>
 </section>
 
 <section class="sec s-themes" id="themes">
-  <header class="sec-head rv"><span class="eyebrow">Themes</span><h2>Make it look like yours</h2><p>Three built-in themes, an accent colour of your choice, and theme files you can edit yourself.</p></header>
+  <header class="sec-head rv"><span class="eyebrow">Themes</span><h2>Make it look like yours</h2><p></p></header>
   <div class="th rv">
     <div class="th-tabs" role="group" aria-label="Themes">
       <button type="button" class="th-tab" data-th="0" aria-pressed="true"><i class="sw sw-0"></i>Night</button>
@@ -183,7 +184,7 @@
       <picture><source type="image/webp" srcset="ekran/site/en-gunduz-now.webp"><img src="ekran/site/en-gunduz-now.jpg" width="1600" height="933" data-th="1" alt="Soundify player in the Day theme" loading="lazy" decoding="async"></picture>
       <picture><source type="image/webp" srcset="ekran/site/en-chill-now.webp"><img src="ekran/site/en-chill-now.jpg" width="1600" height="933" data-th="2" alt="Soundify player in the Chill Vibes theme" loading="lazy" decoding="async"></picture>
     </div>
-    <ul class="th-notes"><li><b>Automatic</b> Night when your system is dark, Day when it is light.</li><li><b>Accent colour</b> From the theme, a colour you pick, or the cover of the song that is playing.</li><li><b>Your own themes</b> Copy a theme, change the colours in the file, and Soundify applies it as soon as you save.</li><li><b>Chill Vibes, your way</b> Choose its accent (the Soundify logo colours too), black or colourful play buttons, the background, the banner and how round the corners are.</li></ul>
+    <ul class="th-notes"><li><b>Automatic</b> Follows your system.</li><li><b>Accent</b> Pick a colour or follow the cover.</li><li><b>Theme files</b> Edit, save, see it live.</li><li><b>Chill Vibes</b> Accent, buttons and corners, your call.</li></ul>
   </div>
 </section>
 
@@ -220,6 +221,6 @@
   <p class="foot-note">Soundify is not affiliated with Spotify or SoundCloud. Spotify playback needs your own Premium account.</p>
 </footer>
 
-<script src="motion.js" defer></script>
+<script src="motion.js?v=8ec129b7" defer></script>
 </body>
 </html>
