@@ -67,17 +67,23 @@
 <section class="dl-plats" id="platforms">
   <article class="plat" data-os="mac">
     <header class="plat-head"><span class="plat-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2.5 19h19"/></svg></span><div><h2>macOS</h2><p>macOS 12 ya da üstü · Apple Silicon (M1 ve sonrası)</p></div><span class="you">Bu bilgisayar</span></header>
-    <div class="plat-rec"><span class="tag">Önerilen</span><p>Homebrew ile kur; ilk açılış uyarısı da çıkmaz.</p>
-      <div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
+    <div class="plat-get">
+      <div class="plat-rec"><span class="tag">Önerilen</span><p>Homebrew ile kur; ilk açılış uyarısı da çıkmaz.</p>
+        <div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="Kopyalandı">Kopyala</button></div>
+      </div>
+      <p class="plat-or">ya da uygulamayı indir</p>
+      <a class="plat-btn" data-asset="mac" href="https://github.com/sar0o/soundify-releases/releases/latest/download/Soundify-macos.zip"><span>Soundify-macos.zip</span><small data-size="mac"></small></a>
     </div>
-    <p class="plat-or">ya da uygulamayı indir</p>
-    <a class="plat-btn" data-asset="mac" href="https://github.com/sar0o/soundify-releases/releases/latest/download/Soundify-macos.zip"><span>Soundify-macos.zip</span><small data-size="mac"></small></a>
     <ol class="steps"><li>Zip'i aç, <b>Soundify.app</b>'i Uygulamalar'a taşı.</li><li>Uygulama Apple Developer ID ile imzalı olmadığı için ilk açılış durdurulur. <b>Sistem Ayarları → Gizlilik ve Güvenlik</b>'i aç, en alttaki <b>Yine de aç</b>'a bas.</li><li>Spotify'a, SoundCloud'a ya da ikisine birden gir. İkisi de zorunlu değil.</li></ol>
   </article>
   <article class="plat" data-os="win">
     <header class="plat-head"><span class="plat-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></span><div><h2>Windows</h2><p>Windows 10 ya da 11 · 64 bit</p></div><span class="you">Bu bilgisayar</span></header>
-    <a class="plat-btn plat-btn-main" data-asset="win" href="https://github.com/sar0o/soundify-releases/releases/latest"><span>Windows kurulumu (.exe)</span><small data-size="win"></small></a>
-    <ol class="steps"><li>Kurulumu çalıştır. Kullanıcı klasörüne kurar, yönetici izni istemez.</li><li>Kurulum imzasız olduğu için SmartScreen bir kez uyarır: <b>Ek bilgi → Yine de çalıştır</b>.</li><li>Spotify'a, SoundCloud'a ya da ikisine birden gir. İkisi de zorunlu değil.</li></ol>
+    <div class="plat-get">
+      <div class="plat-rec"><span class="tag">Önerilen</span><p>Kurulum dosyasıyla kur. Yönetici izni istemez, Soundify'ı kullanıcı klasörüne kurar, sonraki sürümleri kendisi getirir.</p>
+        <a class="plat-btn plat-btn-main" data-asset="win" href="https://github.com/sar0o/soundify-releases/releases/latest"><span>Windows kurulumu (.exe)</span><small data-size="win"></small></a>
+      </div>
+    </div>
+    <ol class="steps"><li>Kurulumu indirip çalıştır.</li><li>Kurulum imzasız olduğu için SmartScreen bir kez uyarır: <b>Ek bilgi → Yine de çalıştır</b>.</li><li>Spotify'a, SoundCloud'a ya da ikisine birden gir. İkisi de zorunlu değil.</li></ol>
   </article>
 </section>
 

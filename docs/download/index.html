@@ -67,17 +67,23 @@
 <section class="dl-plats" id="platforms">
   <article class="plat" data-os="mac">
     <header class="plat-head"><span class="plat-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2.5 19h19"/></svg></span><div><h2>macOS</h2><p>macOS 12 or later · Apple Silicon (M1 and newer)</p></div><span class="you">This computer</span></header>
-    <div class="plat-rec"><span class="tag">Recommended</span><p>Install with Homebrew. It also skips the first-launch warning.</p>
-      <div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="Copied">Copy</button></div>
+    <div class="plat-get">
+      <div class="plat-rec"><span class="tag">Recommended</span><p>Install with Homebrew. It also skips the first-launch warning.</p>
+        <div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="Copied">Copy</button></div>
+      </div>
+      <p class="plat-or">or download the app</p>
+      <a class="plat-btn" data-asset="mac" href="https://github.com/sar0o/soundify-releases/releases/latest/download/Soundify-macos.zip"><span>Soundify-macos.zip</span><small data-size="mac"></small></a>
     </div>
-    <p class="plat-or">or download the app</p>
-    <a class="plat-btn" data-asset="mac" href="https://github.com/sar0o/soundify-releases/releases/latest/download/Soundify-macos.zip"><span>Soundify-macos.zip</span><small data-size="mac"></small></a>
     <ol class="steps"><li>Open the zip and move <b>Soundify.app</b> to Applications.</li><li>The first launch is blocked because the app is not signed with an Apple Developer ID. Open <b>System Settings → Privacy &amp; Security</b> and press <b>Open Anyway</b> at the bottom.</li><li>Sign in to Spotify, SoundCloud or both. Either one is optional.</li></ol>
   </article>
   <article class="plat" data-os="win">
     <header class="plat-head"><span class="plat-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg></span><div><h2>Windows</h2><p>Windows 10 or 11 · 64-bit</p></div><span class="you">This computer</span></header>
-    <a class="plat-btn plat-btn-main" data-asset="win" href="https://github.com/sar0o/soundify-releases/releases/latest"><span>Windows installer (.exe)</span><small data-size="win"></small></a>
-    <ol class="steps"><li>Run the installer. It installs to your user folder and needs no admin rights.</li><li>SmartScreen warns once because the installer is unsigned: <b>More info → Run anyway</b>.</li><li>Sign in to Spotify, SoundCloud or both. Either one is optional.</li></ol>
+    <div class="plat-get">
+      <div class="plat-rec"><span class="tag">Recommended</span><p>Install with the installer. It needs no admin rights, installs to your user folder, and brings later versions in by itself.</p>
+        <a class="plat-btn plat-btn-main" data-asset="win" href="https://github.com/sar0o/soundify-releases/releases/latest"><span>Windows installer (.exe)</span><small data-size="win"></small></a>
+      </div>
+    </div>
+    <ol class="steps"><li>Download and run the installer.</li><li>SmartScreen warns once because the installer is unsigned: <b>More info → Run anyway</b>.</li><li>Sign in to Spotify, SoundCloud or both. Either one is optional.</li></ol>
   </article>
 </section>
 

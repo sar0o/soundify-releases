@@ -568,9 +568,10 @@ DL_TEXT = {
         "d_win_req": "Windows 10 or 11 · 64-bit",
         "d_rec": "Recommended", "d_you": "This computer", "d_brew": "Install with Homebrew. It also skips the first-launch warning.",
         "d_or": "or download the app",
+        "d_win_rec": "Install with the installer. It needs no admin rights, installs to your user folder, and brings later versions in by itself.",
         "d_mac_btn": "Soundify-macos.zip", "d_win_btn": "Windows installer (.exe)",
         "d_mac_steps": "<li>Open the zip and move <b>Soundify.app</b> to Applications.</li><li>The first launch is blocked because the app is not signed with an Apple Developer ID. Open <b>System Settings → Privacy &amp; Security</b> and press <b>Open Anyway</b> at the bottom.</li><li>Sign in to Spotify, SoundCloud or both. Either one is optional.</li>",
-        "d_win_steps": "<li>Run the installer. It installs to your user folder and needs no admin rights.</li><li>SmartScreen warns once because the installer is unsigned: <b>More info → Run anyway</b>.</li><li>Sign in to Spotify, SoundCloud or both. Either one is optional.</li>",
+        "d_win_steps": "<li>Download and run the installer.</li><li>SmartScreen warns once because the installer is unsigned: <b>More info → Run anyway</b>.</li><li>Sign in to Spotify, SoundCloud or both. Either one is optional.</li>",
         "d_notes_h": "What's new", "d_notes_load": "Loading the release notes…",
         "d_notes_fail": "The release notes are on <a href=\"[[REL]]\">GitHub</a>.",
         "d_i1_h": "Updates itself", "d_i1_p": "Soundify checks for new versions and installs them for you. Every download is checked against its SHA-256 sum and an Ed25519 signature first.",
@@ -597,9 +598,10 @@ DL_TEXT = {
         "d_win_req": "Windows 10 ya da 11 · 64 bit",
         "d_rec": "Önerilen", "d_you": "Bu bilgisayar", "d_brew": "Homebrew ile kur; ilk açılış uyarısı da çıkmaz.",
         "d_or": "ya da uygulamayı indir",
+        "d_win_rec": "Kurulum dosyasıyla kur. Yönetici izni istemez, Soundify'ı kullanıcı klasörüne kurar, sonraki sürümleri kendisi getirir.",
         "d_mac_btn": "Soundify-macos.zip", "d_win_btn": "Windows kurulumu (.exe)",
         "d_mac_steps": "<li>Zip'i aç, <b>Soundify.app</b>'i Uygulamalar'a taşı.</li><li>Uygulama Apple Developer ID ile imzalı olmadığı için ilk açılış durdurulur. <b>Sistem Ayarları → Gizlilik ve Güvenlik</b>'i aç, en alttaki <b>Yine de aç</b>'a bas.</li><li>Spotify'a, SoundCloud'a ya da ikisine birden gir. İkisi de zorunlu değil.</li>",
-        "d_win_steps": "<li>Kurulumu çalıştır. Kullanıcı klasörüne kurar, yönetici izni istemez.</li><li>Kurulum imzasız olduğu için SmartScreen bir kez uyarır: <b>Ek bilgi → Yine de çalıştır</b>.</li><li>Spotify'a, SoundCloud'a ya da ikisine birden gir. İkisi de zorunlu değil.</li>",
+        "d_win_steps": "<li>Kurulumu indirip çalıştır.</li><li>Kurulum imzasız olduğu için SmartScreen bir kez uyarır: <b>Ek bilgi → Yine de çalıştır</b>.</li><li>Spotify'a, SoundCloud'a ya da ikisine birden gir. İkisi de zorunlu değil.</li>",
         "d_notes_h": "Yenilikler", "d_notes_load": "Sürüm notları yükleniyor…",
         "d_notes_fail": "Sürüm notları <a href=\"[[REL]]\">GitHub</a>'da.",
         "d_i1_h": "Kendini günceller", "d_i1_p": "Soundify yeni sürümü kendisi bulup kurar. Her indirme önce SHA-256 özetine ve Ed25519 imzasına karşı denetlenir.",
@@ -632,16 +634,22 @@ DL_MAIN = """<main id="main" class="dl">
 <section class="dl-plats" id="platforms">
   <article class="plat" data-os="mac">
     <header class="plat-head"><span class="plat-ic">[[PI_mac]]</span><div><h2>macOS</h2><p>[[d_mac_req]]</p></div><span class="you">[[d_you]]</span></header>
-    <div class="plat-rec"><span class="tag">[[d_rec]]</span><p>[[d_brew]]</p>
-      <div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="[[foot_copied]]">[[foot_copy]]</button></div>
+    <div class="plat-get">
+      <div class="plat-rec"><span class="tag">[[d_rec]]</span><p>[[d_brew]]</p>
+        <div class="brew"><span class="brew-p" aria-hidden="true">$</span><code><span>brew install --cask</span> <span>sar0o/soundify/soundify</span></code><button type="button" class="copy" data-done="[[foot_copied]]">[[foot_copy]]</button></div>
+      </div>
+      <p class="plat-or">[[d_or]]</p>
+      <a class="plat-btn" data-asset="mac" href="https://github.com/sar0o/soundify-releases/releases/latest/download/Soundify-macos.zip"><span>[[d_mac_btn]]</span><small data-size="mac"></small></a>
     </div>
-    <p class="plat-or">[[d_or]]</p>
-    <a class="plat-btn" data-asset="mac" href="https://github.com/sar0o/soundify-releases/releases/latest/download/Soundify-macos.zip"><span>[[d_mac_btn]]</span><small data-size="mac"></small></a>
     <ol class="steps">[[d_mac_steps]]</ol>
   </article>
   <article class="plat" data-os="win">
     <header class="plat-head"><span class="plat-ic">[[PI_win]]</span><div><h2>Windows</h2><p>[[d_win_req]]</p></div><span class="you">[[d_you]]</span></header>
-    <a class="plat-btn plat-btn-main" data-asset="win" href="[[REL]]/latest"><span>[[d_win_btn]]</span><small data-size="win"></small></a>
+    <div class="plat-get">
+      <div class="plat-rec"><span class="tag">[[d_rec]]</span><p>[[d_win_rec]]</p>
+        <a class="plat-btn plat-btn-main" data-asset="win" href="[[REL]]/latest"><span>[[d_win_btn]]</span><small data-size="win"></small></a>
+      </div>
+    </div>
     <ol class="steps">[[d_win_steps]]</ol>
   </article>
 </section>
