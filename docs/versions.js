@@ -54,6 +54,7 @@
     return [
       ['mac', L.mac, find(/^Soundify-macos.*\.zip$/i)],
       ['win', L.win, find(/^Soundify-Kurulum-.*\.exe$/i) || find(/\.exe$/i)],
+      ['linux', L.linux, find(/^Soundify-linux-.*\.AppImage$/i)],
       ['sums', L.sums, find(/^SHA256SUMS\.txt$/i)]
     ].filter(function (r) { return r[2] && safe(r[2].browser_download_url); });
   }

@@ -9,7 +9,7 @@
 
   /* ---------- Sistem ---------- */
   var ua = navigator.userAgent, plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-  var os = /iPhone|iPad|Android/i.test(ua) ? '' : /mac/i.test(plat) || /Macintosh/.test(ua) ? 'mac' : /win/i.test(plat) || /Windows/.test(ua) ? 'win' : '';
+  var os = /iPhone|iPad|Android|CrOS/i.test(ua) ? '' : /mac/i.test(plat) || /Macintosh/.test(ua) ? 'mac' : /win/i.test(plat) || /Windows/.test(ua) ? 'win' : /linux/i.test(plat) || /Linux|X11/.test(ua) ? 'linux' : '';
   var primary = document.getElementById('dl-primary');
   if (os) {
     var card = document.querySelector('.plat[data-os="' + os + '"]');
@@ -83,6 +83,8 @@
     var pick = {
       mac: assets.filter(function (x) { return x.name === 'Soundify-macos.zip'; })[0],
       win: assets.filter(function (x) { return /^Soundify-Kurulum-.*\.exe$/i.test(x.name); })[0],
+      linux: assets.filter(function (x) { return x.name === 'Soundify-linux-x86_64.AppImage'; })[0],
+      deb: assets.filter(function (x) { return x.name === 'soundify-linux-amd64.deb'; })[0],
       sums: assets.filter(function (x) { return x.name === 'SHA256SUMS.txt'; })[0]
     };
     Object.keys(pick).forEach(function (k) {

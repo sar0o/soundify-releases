@@ -23,18 +23,18 @@ TEXT = {
         "github": "GitHub", "cta": "Download",
         "h1": "Spotify + SoundCloud. One player.",
         "btn": "Download Soundify",
-        "fine": "Free · macOS &amp; Windows",
+        "fine": "Free · macOS, Windows &amp; Linux",
         "c_h": "One library.<br>One queue.<br>Native.",
-        "c_p": "Available for macOS and Windows",
+        "c_p": "Available for macOS, Windows and Linux",
         "c_note": "Free forever,<br>no ads",
         "w1_alt": "Soundify home screen: Dial mixes, recently played and the activity panel",
         "w2_alt": "Soundify playlists with Soundify, Spotify and SoundCloud filters",
         "w3_alt": "Soundify full player with album art and controls",
-        "d_v1": "≈ 1 s", "d_v2": "≈ 35 MB",
+        "d_v1": "≈ 1 s", "d_v2": "≈ 230 MB",
         "d_h": "Native, not Electron",
         "d_p": "Written in Rust and drawn on the GPU. Soundify opens in a second and stays light while you game, code or browse.",
         "d_c1": "Opens in about a second. There is no browser engine to boot.",
-        "d_c2": "About 30–40 MB of memory on Windows while music plays.",
+        "d_c2": "About 230 MB of memory on a Mac while music plays, measured in Activity Monitor. No browser engine inside.",
         "e_h": "Everything stays on your computer",
         "e_p": "History, stats and settings live on your disk. Nothing leaves unless you turn it on.",
         "lg_saved": "saved locally", "lg_r1": "Listening history", "lg_u1": "plays", "lg_r2": "Lyrics", "lg_u2": "songs", "lg_r3": "Cover art", "lg_net": "Sent to the internet",
@@ -79,7 +79,7 @@ TEXT = {
         "v3": "Backdrops",
         "v3_p": "Fluid, colour mesh or the cover itself.",
         "v4": "Mini player",
-        "v4_p": "Classic or Hextech, always on top.",
+        "v4_p": "A small window that stays on top.",
         "v_aria": "Live recordings of Soundify",
         "v_play": "Play",
         "v_alt": "Recording of Soundify",
@@ -92,18 +92,18 @@ TEXT = {
         "github": "GitHub", "cta": "İndir",
         "h1": "<span lang=\"en\">Spotify + SoundCloud.</span> Tek oynatıcı.",
         "btn": "Soundify'ı indir",
-        "fine": "Ücretsiz · macOS ve Windows",
+        "fine": "Ücretsiz · macOS, Windows ve Linux",
         "c_h": "Tek kütüphane.<br>Tek kuyruk.<br>Yerel.",
-        "c_p": "macOS ve Windows için",
+        "c_p": "macOS, Windows ve Linux için",
         "c_note": "Hep ücretsiz,<br>reklamsız",
         "w1_alt": "Soundify ana sayfası: Kadran karışımları, son çalınanlar ve etkinlik paneli",
         "w2_alt": "Soundify, Spotify ve SoundCloud süzgeçli Soundify çalma listeleri",
         "w3_alt": "Soundify büyük oynatıcı: albüm kapağı ve kontroller",
-        "d_v1": "≈ 1 sn", "d_v2": "≈ 35 MB",
+        "d_v1": "≈ 1 sn", "d_v2": "≈ 230 MB",
         "d_h": "Electron değil, yerel",
         "d_p": "Rust ile yazıldı, arayüzü ekran kartında çiziliyor. Soundify bir saniyede açılıyor; oyun oynarken, kod yazarken hafif kalıyor.",
         "d_c1": "Yaklaşık bir saniyede açılıyor; açılacak bir tarayıcı motoru yok.",
-        "d_c2": "Windows'ta müzik çalarken 30–40 MB bellek.",
+        "d_c2": "Mac'te müzik çalarken yaklaşık 230 MB bellek (Etkinlik Monitörü). İçinde tarayıcı motoru yok.",
         "e_h": "Her şey senin bilgisayarında",
         "e_p": "Geçmiş, istatistik ve ayarlar kendi diskinde. Sen açmadıkça hiçbir şey dışarı çıkmaz.",
         "lg_saved": "yerelde kaydedildi", "lg_r1": "Dinleme geçmişi", "lg_u1": "dinleme", "lg_r2": "Sözler", "lg_u2": "şarkı", "lg_r3": "Kapaklar", "lg_net": "İnternete giden",
@@ -148,7 +148,7 @@ TEXT = {
         "v3": "Zeminler",
         "v3_p": "Akışkan, renk ağı ya da kapağın kendisi.",
         "v4": "Mini oynatıcı",
-        "v4_p": "Klasik ya da Hextech, hep üstte.",
+        "v4_p": "Hep üstte duran küçük pencere.",
         "v_aria": "Soundify'dan canlı kayıtlar",
         "v_play": "Oynat",
         "v_alt": "Soundify kaydı",
@@ -156,13 +156,13 @@ TEXT = {
 }
 
 # Uygulama penceresi (gerçek ekran görüntüsü).
-WIN = """<figure class="win [[cls]]"><picture><source type="image/webp" srcset="[[root]]ekran/site/[[lang]]-[[img]].webp"><img src="[[root]]ekran/site/[[lang]]-[[img]].jpg" width="1600" height="933" alt="[[alt]]"[[lazy]]></picture></figure>"""
+WIN = """<figure class="win [[cls]]"><picture><source type="image/webp" srcset="[[root]]ekran/site/[[lang]]-[[img]].webp"><img src="[[root]]ekran/site/[[lang]]-[[img]].jpg" width="2400" height="1397" alt="[[alt]]"[[lazy]]></picture></figure>"""
 
 
 def pic(img, attrs):
     """Ekran görüntüsü: WebP (yaklaşık %40 küçük), desteklemeyen tarayıcıya JPG."""
     return (f'<picture><source type="image/webp" srcset="[[root]]ekran/site/[[lang]]-{img}.webp">'
-            f'<img src="[[root]]ekran/site/[[lang]]-{img}.jpg" width="1600" height="933" {attrs}></picture>')
+            f'<img src="[[root]]ekran/site/[[lang]]-{img}.jpg" width="2400" height="1397" {attrs}></picture>')
 
 
 def make_webp():
@@ -243,7 +243,8 @@ NOTE_ICONS = {
     "gorunum": ICONS["t5"],
     "ayar": FEAT_ICONS[3],
 }
-NOTES_SRC = os.path.join(os.path.dirname(ROOT), "soundify", "assets", "yenilikler")
+# SOUNDIFY_SRC: uygulama deposunun yolu (varsayılan: yandaki soundify/; ör. bir worktree).
+NOTES_SRC = os.path.join(os.environ.get("SOUNDIFY_SRC") or os.path.join(os.path.dirname(ROOT), "soundify"), "assets", "yenilikler")
 
 
 def load_notes(lang):
@@ -314,7 +315,7 @@ FAQ = {
         ("Do I need Spotify Premium?", "For Spotify, yes: playback needs your own Premium account. SoundCloud works with a free account, your own files need no account at all, and you can use just one of the two."),
         ("Is Soundify free?", "Yes. There are no ads, no subscription and no account with us."),
         ("Does it play lossless audio?", "Your own FLAC, ALAC, WAV and AIFF files play untouched. Spotify streams top out at 320 kbps, because Spotify gives lossless only to its own apps."),
-        ("Is there a Linux, Intel Mac or phone version?", "Not yet. Soundify runs on Apple Silicon Macs with macOS 12 or later and on 64-bit Windows 10 and 11."),
+        ("Which systems does it run on?", "Apple Silicon Macs with macOS 12 or later, 64-bit Windows 10 and 11, and 64-bit Linux as an AppImage or a .deb package (Ubuntu 22.04, Debian 12, Fedora 36 or newer). There is no Intel Mac or phone version yet."),
         ("Why does my computer warn me the first time?", "The app is not signed with a paid Apple or Microsoft certificate. On macOS open System Settings → Privacy &amp; Security and press Open Anyway; on Windows choose More info → Run anyway. Installing with Homebrew skips the warning on macOS."),
         ("Does Soundify see my passwords?", "No. Spotify sign-in happens on Spotify's own page in your browser, and Soundify keeps only the key that comes back. Your history, statistics and settings stay on your computer."),
         ("Is it made by Spotify or SoundCloud?", "No. Soundify is an independent app for personal use. Music is streamed, never downloaded or stored."),
@@ -323,7 +324,7 @@ FAQ = {
         ("Spotify Premium gerekiyor mu?", "Spotify için evet: çalmak için kendi Premium hesabın gerekir. SoundCloud ücretsiz hesapla çalışır, kendi dosyaların için hesap bile gerekmez; ikisinden yalnız birini de kullanabilirsin."),
         ("Soundify ücretsiz mi?", "Evet. Reklam yok, abonelik yok, bize hesap açmak yok."),
         ("Kayıpsız ses çalıyor mu?", "Kendi FLAC, ALAC, WAV ve AIFF dosyaların dokunulmadan çalar. Spotify akışları en fazla 320 kbps'tir; Spotify kayıpsız sesi yalnız kendi uygulamalarına veriyor."),
-        ("Linux, Intel Mac ya da telefon sürümü var mı?", "Henüz yok. Soundify macOS 12 ve üstü Apple Silicon Mac'lerde ve 64 bit Windows 10 ile 11'de çalışır."),
+        ("Hangi sistemlerde çalışır?", "macOS 12 ve üstü Apple Silicon Mac'lerde, 64 bit Windows 10 ile 11'de ve 64 bit Linux'ta AppImage ya da .deb paketi olarak (Ubuntu 22.04, Debian 12, Fedora 36 ya da daha yenisi). Intel Mac ve telefon sürümü henüz yok."),
         ("İlk açılışta bilgisayarım neden uyarıyor?", "Uygulama ücretli bir Apple ya da Microsoft sertifikasıyla imzalı değil. macOS'ta Sistem Ayarları → Gizlilik ve Güvenlik'i aç ve Yine de aç'a bas; Windows'ta Ek bilgi → Yine de çalıştır'ı seç. Homebrew ile kurarsan macOS'ta uyarı çıkmaz."),
         ("Soundify şifremi görüyor mu?", "Hayır. Spotify girişi tarayıcında Spotify'ın kendi sayfasında olur; Soundify yalnız dönen anahtarı saklar. Geçmişin, istatistiklerin ve ayarların kendi bilgisayarında kalır."),
         ("Spotify ya da SoundCloud'un uygulaması mı?", "Hayır. Soundify kişisel kullanım için bağımsız bir uygulama. Müzik akış olarak çalar; hiçbir zaman indirilmez ya da saklanmaz."),
@@ -355,7 +356,7 @@ def app_ld(lang, app=None):
     home = BASE if lang == "en" else BASE + "tr/"
     app = dict(app or {"@type": "SoftwareApplication", "name": "Soundify", "url": home,
                        "applicationCategory": "MultimediaApplication",
-                       "operatingSystem": "macOS 12+ (Apple Silicon), Windows 10, Windows 11",
+                       "operatingSystem": "macOS 12+ (Apple Silicon), Windows 10, Windows 11, Linux (x86-64)",
                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}})
     app["@id"] = BASE + "#app"
     app["softwareVersion"] = top["v"]
@@ -394,7 +395,7 @@ def th_imgs():
     return "\n      ".join(rows)
 
 
-VIDS = [("sahne", 1280, 768), ("sozler", 1280, 768), ("zemin", 1280, 768)]
+VIDS = [("sahne", 2400, 1396), ("sozler", 2400, 1396), ("zemin", 2400, 1396)]
 
 
 def vitrin():
@@ -406,7 +407,7 @@ def vitrin():
                               f'aria-label="[[v_alt]]"><source src="[[root]]vitrin/{name}.mp4" type="video/mp4"></video>')
     items = [f'<div class="vt-item{" on" if i == 0 else ""}" data-v="{i}" role="tabpanel">{vid(n, w, h)}</div>' for i, (n, w, h) in enumerate(VIDS)]
     items.append('<div class="vt-item vt-minis" data-v="3" role="tabpanel">'
-                 f'<div class="vt-mini">{vid("mini", 854, 312)}</div><div class="vt-mini vt-hex">{vid("hextech", 880, 600)}</div></div>')
+                 f'<div class="vt-mini">{vid("mini", 1200, 440)}</div></div>')
     caps = "".join(f'<p class="vt-cap{" on" if i == 0 else ""}" data-v="{i}">[[v{i + 1}_p]]</p>' for i in range(4))
     return ('  <div class="vt rv" aria-label="[[v_aria]]">\n'
             f'    <div class="vt-tabs" role="tablist">{tabs}</div>\n'
@@ -596,16 +597,22 @@ DL_TEXT = {
     "en": {
         "out": "docs/download/index.html", "root": "../", "home": "../", "dlpage": "./",
         "other": "../tr/indir/", "other_label": "TR", "other_name": "Türkçe", "lang": "en",
-        "title": "Download Soundify for macOS and Windows",
-        "desc": "Download the latest Soundify for macOS (Apple Silicon) or Windows 10 and 11. Free, native, about 30–40 MB of memory on Windows.",
+        "title": "Download Soundify for macOS, Windows and Linux",
+        "desc": "Download the latest Soundify for macOS (Apple Silicon), Windows 10 and 11, or Linux (AppImage and .deb). Free and native: opens in about a second, no browser engine inside.",
         "url": BASE + "download/",
         "d_h": "Download Soundify",
         "d_sub": "Spotify and SoundCloud in one native player. Free, no account with us, no ads.",
         "d_ver": "Latest version", "d_ver_tpl": "Version {v} · {d}",
-        "d_p_mac": "Download for macOS", "d_p_win": "Download for Windows", "d_p_other": "See downloads",
+        "d_p_mac": "Download for macOS", "d_p_win": "Download for Windows", "d_p_linux": "Download for Linux", "d_p_other": "See downloads",
         "d_alt": "Other platform? <a href=\"#platforms\">All downloads</a> · <a href=\"[[VERS]]\">Older versions</a>",
         "d_mac_req": "macOS 12 or later · Apple Silicon (M1 and newer)",
         "d_win_req": "Windows 10 or 11 · 64-bit",
+        "d_lin_req": "64-bit · Ubuntu 22.04, Debian 12, Fedora 36 or newer",
+        "d_lin_rec": "The AppImage runs on any distribution without installing and updates itself.",
+        "d_lin_btn": "AppImage (x86_64)",
+        "d_deb_p": "On Debian, Ubuntu or Mint, the .deb package installs Soundify into your app menu.",
+        "d_deb_btn": "Debian package (.deb)",
+        "d_lin_steps": "<li><b>AppImage:</b> make it executable with <code>chmod +x Soundify-linux-x86_64.AppImage</code> (or Properties → Allow executing as program), then open it.</li><li><b>.deb:</b> install it with <code>sudo apt install ./soundify-linux-amd64.deb</code>.</li><li>Sign in to Spotify, SoundCloud or both. Either one is optional.</li>",
         "d_rec": "Recommended", "d_you": "This computer", "d_brew": "Install with Homebrew. It also skips the first-launch warning.",
         "d_or": "or download the app",
         "d_win_rec": "Install with the installer. It needs no admin rights, installs to your user folder, and brings later versions in by itself.",
@@ -615,7 +622,7 @@ DL_TEXT = {
         "d_notes_h": "What's new", "d_notes_load": "Loading the release notes…",
         "d_notes_fail": "The release notes are on <a href=\"[[REL]]\">GitHub</a>.",
         "d_i1_h": "Updates itself", "d_i1_p": "Soundify checks for new versions and installs them for you. Every download is checked against its SHA-256 sum and an Ed25519 signature first.",
-        "d_i2_h": "Check the file", "d_i2_p": "Each release ships a <code>SHA256SUMS.txt</code>. Compare with <code>shasum -a 256 &lt;file&gt;</code> on macOS or <code>Get-FileHash &lt;file&gt;</code> in PowerShell.",
+        "d_i2_h": "Check the file", "d_i2_p": "Each release ships a <code>SHA256SUMS.txt</code>. Compare with <code>shasum -a 256 &lt;file&gt;</code> on macOS, <code>sha256sum &lt;file&gt;</code> on Linux or <code>Get-FileHash &lt;file&gt;</code> in PowerShell.",
         "d_i3_h": "What you need", "d_i3_p": "Spotify playback needs your own Premium account. SoundCloud works with a free one. Your passwords never reach Soundify.",
         "d_sums": "SHA256SUMS.txt",
         "foot_brew": "Install with Homebrew", "foot_copy": "Copy", "foot_copied": "Copied", "foot_rel": "All releases",
@@ -626,16 +633,22 @@ DL_TEXT = {
     "tr": {
         "out": "docs/tr/indir/index.html", "root": "../../", "home": "../", "dlpage": "./",
         "other": "../../download/", "other_label": "EN", "other_name": "English", "lang": "tr",
-        "title": "Soundify'ı indir: macOS ve Windows",
-        "desc": "Soundify'ın son sürümünü macOS (Apple Silicon) ya da Windows 10 ve 11 için indir. Ücretsiz, yerel; Windows'ta 30–40 MB bellek.",
+        "title": "Soundify'ı indir: macOS, Windows ve Linux",
+        "desc": "Soundify'ın son sürümünü macOS (Apple Silicon), Windows 10 ve 11 ya da Linux (AppImage ve .deb) için indir. Ücretsiz ve yerel: yaklaşık bir saniyede açılır, içinde tarayıcı motoru yok.",
         "url": BASE + "tr/indir/",
         "d_h": "Soundify'ı indir",
         "d_sub": "Spotify ve SoundCloud tek yerel oynatıcıda. Ücretsiz, bize hesap açmak yok, reklam yok.",
         "d_ver": "Son sürüm", "d_ver_tpl": "Sürüm {v} · {d}",
-        "d_p_mac": "macOS için indir", "d_p_win": "Windows için indir", "d_p_other": "İndirmelere bak",
+        "d_p_mac": "macOS için indir", "d_p_win": "Windows için indir", "d_p_linux": "Linux için indir", "d_p_other": "İndirmelere bak",
         "d_alt": "Başka bir sistem mi? <a href=\"#platforms\">Bütün indirmeler</a> · <a href=\"[[VERS]]\">Eski sürümler</a>",
         "d_mac_req": "macOS 12 ya da üstü · Apple Silicon (M1 ve sonrası)",
         "d_win_req": "Windows 10 ya da 11 · 64 bit",
+        "d_lin_req": "64 bit · Ubuntu 22.04, Debian 12, Fedora 36 ya da daha yenisi",
+        "d_lin_rec": "AppImage kurulum istemez, her dağıtımda çalışır ve kendini günceller.",
+        "d_lin_btn": "AppImage (x86_64)",
+        "d_deb_p": "Debian, Ubuntu ya da Mint'te .deb paketi Soundify'ı uygulama menüsüne kurar.",
+        "d_deb_btn": "Debian paketi (.deb)",
+        "d_lin_steps": "<li><b>AppImage:</b> <code>chmod +x Soundify-linux-x86_64.AppImage</code> ile çalıştırılabilir yap (ya da Özellikler → Program olarak çalıştırmaya izin ver), sonra aç.</li><li><b>.deb:</b> <code>sudo apt install ./soundify-linux-amd64.deb</code> ile kur.</li><li>Spotify'a, SoundCloud'a ya da ikisine birden gir. İkisi de zorunlu değil.</li>",
         "d_rec": "Önerilen", "d_you": "Bu bilgisayar", "d_brew": "Homebrew ile kur; ilk açılış uyarısı da çıkmaz.",
         "d_or": "ya da uygulamayı indir",
         "d_win_rec": "Kurulum dosyasıyla kur. Yönetici izni istemez, Soundify'ı kullanıcı klasörüne kurar, sonraki sürümleri kendisi getirir.",
@@ -645,7 +658,7 @@ DL_TEXT = {
         "d_notes_h": "Yenilikler", "d_notes_load": "Sürüm notları yükleniyor…",
         "d_notes_fail": "Sürüm notları <a href=\"[[REL]]\">GitHub</a>'da.",
         "d_i1_h": "Kendini günceller", "d_i1_p": "Soundify yeni sürümü kendisi bulup kurar. Her indirme önce SHA-256 özetine ve Ed25519 imzasına karşı denetlenir.",
-        "d_i2_h": "Dosyayı doğrula", "d_i2_p": "Her sürümde bir <code>SHA256SUMS.txt</code> var. macOS'ta <code>shasum -a 256 &lt;dosya&gt;</code>, PowerShell'de <code>Get-FileHash &lt;dosya&gt;</code> ile karşılaştır.",
+        "d_i2_h": "Dosyayı doğrula", "d_i2_p": "Her sürümde bir <code>SHA256SUMS.txt</code> var. macOS'ta <code>shasum -a 256 &lt;dosya&gt;</code>, Linux'ta <code>sha256sum &lt;dosya&gt;</code>, PowerShell'de <code>Get-FileHash &lt;dosya&gt;</code> ile karşılaştır.",
         "d_i3_h": "Ne gerekir", "d_i3_p": "Spotify çalmak için kendi Premium hesabın gerekir. SoundCloud ücretsiz hesapla çalışır. Şifrelerin Soundify'a hiç gelmez.",
         "d_sums": "SHA256SUMS.txt",
         "foot_brew": "Homebrew ile kur", "foot_copy": "Kopyala", "foot_copied": "Kopyalandı", "foot_rel": "Bütün sürümler",
@@ -658,6 +671,7 @@ DL_TEXT = {
 PLAT_ICONS = {
     "mac": '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.8"/><path d="M2.5 19h19"/></svg>',
     "win": '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="1.8"/><path d="M9 20h6M12 16.5V20"/></svg>',
+    "linux": '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7.5 9.5l3 2.5-3 2.5M12.5 15h4"/></svg>',
 }
 
 DL_MAIN = """<main id="main" class="dl">
@@ -666,7 +680,7 @@ DL_MAIN = """<main id="main" class="dl">
   <div class="dl-mark">[[LOGO]]</div>
   <h1>[[d_h]]</h1>
   <p class="dl-sub">[[d_sub]]</p>
-  <a class="pill pill-lg dl-primary" id="dl-primary" href="#platforms" data-mac="[[d_p_mac]]" data-win="[[d_p_win]]">[[d_p_other]]</a>
+  <a class="pill pill-lg dl-primary" id="dl-primary" href="#platforms" data-mac="[[d_p_mac]]" data-win="[[d_p_win]]" data-linux="[[d_p_linux]]">[[d_p_other]]</a>
   <p class="dl-ver" id="dl-ver" data-tpl="[[d_ver_tpl]]">[[d_ver]]</p>
   <p class="dl-alt">[[d_alt]]</p>
 </section>
@@ -692,6 +706,18 @@ DL_MAIN = """<main id="main" class="dl">
     </div>
     <ol class="steps">[[d_win_steps]]</ol>
   </article>
+  <article class="plat plat-wide" data-os="linux">
+    <header class="plat-head"><span class="plat-ic">[[PI_linux]]</span><div><h2>Linux</h2><p>[[d_lin_req]]</p></div><span class="you">[[d_you]]</span></header>
+    <div class="plat-get plat-get-2">
+      <div class="plat-rec"><span class="tag">[[d_rec]]</span><p>[[d_lin_rec]]</p>
+        <a class="plat-btn plat-btn-main" data-asset="linux" href="https://github.com/sar0o/soundify-releases/releases/latest/download/Soundify-linux-x86_64.AppImage"><span>[[d_lin_btn]]</span><small data-size="linux"></small></a>
+      </div>
+      <div class="plat-rec plat-rec-alt"><p>[[d_deb_p]]</p>
+        <a class="plat-btn" data-asset="deb" href="https://github.com/sar0o/soundify-releases/releases/latest/download/soundify-linux-amd64.deb"><span>[[d_deb_btn]]</span><small data-size="deb"></small></a>
+      </div>
+    </div>
+    <ol class="steps steps-row">[[d_lin_steps]]</ol>
+  </article>
 </section>
 
 <section class="dl-notes">
@@ -714,14 +740,14 @@ VER_TEXT = {
         "out": "docs/download/versions/index.html", "root": "../../", "home": "../../", "dlpage": "../",
         "other": "../../tr/indir/surumler/", "other_label": "TR", "other_name": "Türkçe", "lang": "en",
         "title": "All Soundify versions: download older releases",
-        "desc": "Every Soundify release for macOS and Windows, with its date, downloads and release notes.",
+        "desc": "Every Soundify release for macOS, Windows and Linux, with its date, downloads and release notes.",
         "url": BASE + "download/versions/",
         "v_h": "All versions",
         "v_sub": "Every Soundify release with its downloads and notes. The newest is at the top.",
         "v_back": "Latest version", "v_load": "Loading the releases…",
         "v_fail": "Couldn't load the list. Every release is also on <a href=\"[[REL]]\">GitHub</a>.",
         "v_latest": "Latest", "v_pre": "Pre-release", "v_notes": "Release notes", "v_nonotes": "No notes for this version.",
-        "v_mac": "macOS", "v_win": "Windows", "v_sums": "SHA256SUMS", "v_page": "On GitHub",
+        "v_mac": "macOS", "v_win": "Windows", "v_linux": "Linux", "v_sums": "SHA256SUMS", "v_page": "On GitHub",
         "v_gh": "All releases on GitHub",
         "v_warn": "Older versions don't get fixes. The newest one is recommended.",
         "foot_brew": "Install with Homebrew", "foot_copy": "Copy", "foot_copied": "Copied", "foot_rel": "All releases",
@@ -733,14 +759,14 @@ VER_TEXT = {
         "out": "docs/tr/indir/surumler/index.html", "root": "../../../", "home": "../../", "dlpage": "../",
         "other": "../../../download/versions/", "other_label": "EN", "other_name": "English", "lang": "tr",
         "title": "Bütün Soundify sürümleri: eski sürümleri indir",
-        "desc": "macOS ve Windows için bütün Soundify sürümleri; tarihleri, indirmeleri ve sürüm notlarıyla.",
+        "desc": "macOS, Windows ve Linux için bütün Soundify sürümleri; tarihleri, indirmeleri ve sürüm notlarıyla.",
         "url": BASE + "tr/indir/surumler/",
         "v_h": "Bütün sürümler",
         "v_sub": "Soundify'ın her sürümü, indirmeleri ve notlarıyla. En yenisi en üstte.",
         "v_back": "Son sürüm", "v_load": "Sürümler yükleniyor…",
         "v_fail": "Liste yüklenemedi. Bütün sürümler <a href=\"[[REL]]\">GitHub</a>'da da var.",
         "v_latest": "Son sürüm", "v_pre": "Ön sürüm", "v_notes": "Sürüm notları", "v_nonotes": "Bu sürümün notu yok.",
-        "v_mac": "macOS", "v_win": "Windows", "v_sums": "SHA256SUMS", "v_page": "GitHub'da",
+        "v_mac": "macOS", "v_win": "Windows", "v_linux": "Linux", "v_sums": "SHA256SUMS", "v_page": "GitHub'da",
         "v_gh": "GitHub'daki bütün sürümler",
         "v_warn": "Eski sürümler düzeltme almaz; en yenisi önerilir.",
         "foot_brew": "Homebrew ile kur", "foot_copy": "Kopyala", "foot_copied": "Kopyalandı", "foot_rel": "Bütün sürümler",
@@ -758,7 +784,7 @@ VER_MAIN = """<main id="main" class="dl vers">
   <p class="dl-alt"><a href="[[dlpage]]">← [[v_back]]</a></p>
 </section>
 <section class="vlist" id="vlist" aria-live="polite" data-latest="[[v_latest]]" data-pre="[[v_pre]]" data-notes="[[v_notes]]" data-nonotes="[[v_nonotes]]"
-  data-mac="[[v_mac]]" data-win="[[v_win]]" data-sums="[[v_sums]]" data-page="[[v_page]]" data-src="[[root]]notes/[[lang]].json">
+  data-mac="[[v_mac]]" data-win="[[v_win]]" data-linux="[[v_linux]]" data-sums="[[v_sums]]" data-page="[[v_page]]" data-src="[[root]]notes/[[lang]].json">
 [[VLIST]]
 </section>
 <template id="v-fail"><p class="muted vl-load">[[v_fail]]</p></template>
@@ -832,7 +858,7 @@ def common(t, lang):
 def render_dl(lang):
     t = dict(DL_TEXT[lang])
     common(t, lang)
-    t["PI_mac"], t["PI_win"] = PLAT_ICONS["mac"], PLAT_ICONS["win"]
+    t["PI_mac"], t["PI_win"], t["PI_linux"] = PLAT_ICONS["mac"], PLAT_ICONS["win"], PLAT_ICONS["linux"]
     top = latest(lang)
     t["LATEST"], t["NOTES_HTML"] = top["v"], notes_html(top["items"])
     nav = BODY[BODY.index('<a class="skip"'):BODY.index('</header>') + len('</header>')]
